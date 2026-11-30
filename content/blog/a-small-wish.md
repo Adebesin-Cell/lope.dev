@@ -7,7 +7,7 @@ draft: true
 tag: Essay
 ---
 
-![The BethelFlow team in matching black BethelFlow sweatshirts at our first end-of-year gathering.](/images/blog/a-small-wish/cover.jpg){loading="eager" fetchpriority="high"}
+![The BethelFlow team in matching black BethelFlow sweatshirts at our first end-of-year gathering.](/images/blog/a-small-wish/team.jpg){loading="eager" fetchpriority="high"}
 
 This would prolly have come out of the reflection on the last five years I'm working on. But I wanted to give this one its own special moment.
 
