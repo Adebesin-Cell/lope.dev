@@ -1,7 +1,7 @@
 ---
 title: A small wish
-description: "Where BethelFlow, the church operating system, is today, where we're going in 2027, and the team building it."
-seoTitle: "A small wish: BethelFlow, the church operating system, two years in"
+description: "Where BethelFlow is today and where it's going: technology that helps churches stay organised, lead with clarity and grow with confidence."
+seoTitle: "A small wish: two years of building BethelFlow for churches"
 date: 2026-12-02
 draft: true
 tag: Essay
@@ -41,7 +41,7 @@ More churches followed, and we learned what breaks in real production at 9am on 
 
 ## The gathering (2026)
 
-This year the team grew, and so did the work. We shipped every single week. When I put the numbers together for our end-of-year meeting, one slide got me emotional. 49 churches signed up, from about 9 in January, and 16 of them run real Sundays on BethelFlow across Nigeria, the UK, Italy and Germany. Together they've done over 40,000 check-ins and welcomed 256 first-timers.
+This year the team grew, and so did the work. We shipped every single week, and BethelFlow grew from one app into an ecosystem: Core for running the church day to day (people, attendance, events, engagement), plus Giving, BethelFlow AI and FaithFrames, which are all built and getting ready to launch. When I put the numbers together for our end-of-year meeting, one slide got me emotional. 49 churches signed up, from about 9 in January, and 16 of them run real Sundays on BethelFlow across Nigeria, the UK, Italy and Germany. Together they've done over 40,000 check-ins and welcomed 256 first-timers.
 
 Every one of those check-ins is a real person a church now knows by name. Every first-timer is someone who might have walked out after service and never come back, and didn't.
 
