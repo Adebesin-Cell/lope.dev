@@ -58,7 +58,7 @@ His slides called 2027 the year we go from building to scaling, and I agree. We 
 A few people carried a lot this year, and I want their names here.
 
 - **[Damilare Bakare (Drey)](https://www.linkedin.com/in/damilare-bakare/)**, for starting this with me and trusting me with it. He set the direction for the product this year and pushed the mobile app revamp.
-- **[Anosike ThankGod (Jayson)](https://www.linkedin.com/in/thankgod-anosike/)**, our Owner of the Year. Over a hundred backend PRs this year: subscriptions, Stripe, SMS, WhatsApp, docs, plus the PR reviewer we now lean on, and replies even on weekends. Jayson once told me there were no backend tasks left. I handed over a pile of chores, got a "no wahala", and every one of them got owned.
+- **[Anosike ThankGod (Jayson)](https://www.linkedin.com/in/thankgod-anosike/)**, our Owner of the Year. Over a hundred backend PRs this year: subscriptions, Stripe, SMS, WhatsApp, docs, plus the PR reviewer we now lean on.
 - **[Jesutomi Daniel](https://www.linkedin.com/in/jesutomi-daniel-377741274/)**, who took our web and sign-in work and ran with it. Our own sign-in (SSO), multi-church support, broadcasts and the WhatsApp integration all went out this year with Jesutomi's name on them.
 - **[Toluwalase Princess Taiwo (Lase)](https://www.linkedin.com/in/toluwalasetaiwo/)**, who keeps us honest. QA and project management, bug triage, and the person who makes sure "done" actually means done before anything reaches a church.
 
