@@ -1,13 +1,13 @@
 ---
 title: A small wish
-description: "Where BethelFlow, the church operating system for check-in, first-timer follow-up, giving and events, stands after two years, where it is going in 2027, and the team building it."
+description: "Where BethelFlow, the church operating system, is today, where we're going in 2027, and the team building it."
 seoTitle: "A small wish: BethelFlow, the church operating system, two years in"
 date: 2026-12-02
 draft: true
 tag: Essay
 ---
 
-![The BethelFlow team in matching black BethelFlow sweatshirts at our first end-of-year gathering, with the title "A small wish" underneath.](/images/blog/a-small-wish/cover.jpg){loading="eager" fetchpriority="high"}
+![The BethelFlow team in matching black BethelFlow sweatshirts at our first end-of-year gathering.](/images/blog/a-small-wish/cover.jpg){loading="eager" fetchpriority="high"}
 
 This would prolly have come out of the reflection on the last five years I'm working on. But I wanted to give this one its own special moment.
 
