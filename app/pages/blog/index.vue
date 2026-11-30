@@ -1,20 +1,34 @@
 <script setup lang="ts">
-import { isListed } from '~~/shared/utils/published'
+import { isListed, isNote } from '~~/shared/utils/published'
 import { ark } from '@ark-ui/vue/factory'
 import { css } from 'styled-system/css'
 
-usePageSeo({
-  title: 'Blog — Adebesin Tolulope',
-  description:
-    'Adebesin Tolulope on Panda CSS internals, design systems, open source in the Chakra ecosystem, engineering with LLMs, and building BethelFlow.',
-})
+definePageMeta({ alias: '/notes' })
+
+const notes = useRoute().path.replace(/\/$/, '') === '/notes'
+
+usePageSeo(
+  notes
+    ? {
+        title: 'Notes — Adebesin Tolulope',
+        description: 'Adebesin Tolulope on faith, building BethelFlow, retrospectives and the life around the code.',
+      }
+    : {
+        title: 'Blog — Adebesin Tolulope',
+        description:
+          'Adebesin Tolulope on Panda CSS internals, design systems, open source in the Chakra ecosystem, engineering with LLMs, and building BethelFlow.',
+      },
+)
 
 const { data } = await useAsyncData('blog-list', () =>
-  queryCollection('blog').select('title', 'date', 'lang', 'draft', 'path', 'readingTime').order('date', 'DESC').all(),
+  queryCollection('blog')
+    .select('title', 'date', 'lang', 'draft', 'path', 'readingTime', 'tag')
+    .order('date', 'DESC')
+    .all(),
 )
 
 const { isRead } = useReads()
-const posts = computed(() => (data.value ?? []).filter(isListed))
+const posts = computed(() => (data.value ?? []).filter((p) => isListed(p) && isNote(p) === notes))
 
 function year(d: string) {
   return new Date(d).getUTCFullYear()
@@ -86,8 +100,9 @@ const readMark = css({ fontSize: 'sm', color: 'ink.faint', alignSelf: 'center' }
 <template>
   <ark.article class="slide-enter-content">
     <SubNav />
-    <ark.h1 :class="srOnly"> Blog </ark.h1>
-    <ark.p :class="intro"> Notes on open source, engineering with LLMs, and projects I'm building. </ark.p>
+    <ark.h1 :class="srOnly"> {{ notes ? 'Notes' : 'Blog' }} </ark.h1>
+    <ark.p v-if="notes" :class="intro"> Away from the code: faith, people, and the things I'm building towards. </ark.p>
+    <ark.p v-else :class="intro"> Writing on open source, engineering with LLMs, and projects I'm building. </ark.p>
 
     <ark.div v-if="!posts.length" :class="empty"> No posts yet — drafts in flight. </ark.div>
 

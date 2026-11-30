@@ -14,6 +14,7 @@ export default defineSitemapEventHandler(async (event) => {
     { loc: '/giving-talks' },
     { loc: '/play' },
     { loc: '/blog' },
+    { loc: '/notes' },
     { loc: '/releases' },
     ...series.map((loc) => ({ loc })),
     ...original.map((p) => {

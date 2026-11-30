@@ -4,6 +4,7 @@ description: "The product design story behind a BethelFlow campaign: a card gene
 seoTitle: "My Pastor Once Said: designing a BethelFlow card generator"
 date: 2026-08-09
 readingTime: 9min
+tag: Essay
 ---
 
 ::subtitle
