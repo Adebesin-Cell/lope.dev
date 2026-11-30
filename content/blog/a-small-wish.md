@@ -11,7 +11,7 @@ tag: Essay
 
 This would prolly have come out of the reflection on the last five years I'm working on. But I wanted to give this one its own special moment.
 
-"My 9–5 is pretty much total work with IQ industries, my 5–9 every day is BethelFlow, and any other hours go to open source." That was my answer to anyone who asked how I managed as an undergrad.
+"My 9–5 is pretty much total work with [IQ Industries](https://iqindustries.com/), my 5–9 every day is BethelFlow, and any other hours go to open source." That was my answer to anyone who asked how I managed as an undergrad.
 
 Now I do have enough room to fit all the pieces of me across those grounds, and give each of them my best.
 
