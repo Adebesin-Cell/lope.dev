@@ -20,6 +20,7 @@ export default defineContentConfig({
         canonical: z.string().optional(),
         series: z.string().optional(),
         part: z.number().optional(),
+        tag: z.string().optional(),
       }),
     }),
   },

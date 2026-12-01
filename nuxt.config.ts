@@ -126,7 +126,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/projects', '/talks', '/giving-talks', '/blog', '/feed.xml'],
+      routes: ['/', '/projects', '/talks', '/giving-talks', '/blog', '/notes', '/feed.xml'],
       ignore: ['/releases'],
     },
   },
@@ -142,6 +142,7 @@ export default defineNuxtConfig({
     '/talks': { prerender: true },
     '/giving-talks': { prerender: true },
     '/blog/**': { prerender: true },
+    '/notes': { prerender: true },
     '/feed.xml': { prerender: true },
     '/releases': { isr: { expiration: 60 * 60, allowQuery: ['page'], passQuery: true } },
     '/api/releases/**': { swr: 60 * 60 },

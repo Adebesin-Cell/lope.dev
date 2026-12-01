@@ -4,11 +4,13 @@ import { css } from 'styled-system/css'
 
 const tabs = [
   { to: '/blog', label: 'Blog' },
+  { to: '/notes', label: 'Notes' },
   { to: '/talks', label: 'Talks' },
   { to: '/releases', label: 'Releases' },
 ]
 
 const route = useRoute()
+const path = computed(() => route.path.replace(/\/$/, '') || '/')
 
 const nav = css({
   mb: '8',
@@ -31,8 +33,8 @@ const idle = css({ color: 'ink.faint', transition: 'colors', _hover: { color: 'i
       v-for="t in tabs"
       :key="t.to"
       :to="t.to"
-      :aria-current="route.path === t.to ? 'page' : undefined"
-      :class="route.path === t.to ? active : idle"
+      :aria-current="path === t.to ? 'page' : undefined"
+      :class="path === t.to ? active : idle"
     >
       {{ t.label }}
     </NuxtLink>
