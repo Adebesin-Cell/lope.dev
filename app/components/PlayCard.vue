@@ -37,7 +37,6 @@ const card = css({
   _hover: { borderColor: 'ink/25' },
 })
 const media = css({ position: 'relative', aspectRatio: 'video', bg: 'ink/5', overflow: 'hidden' })
-const fill = css({ position: 'absolute', inset: '0' })
 const center = css({ position: 'absolute', inset: '0', display: 'grid', placeItems: 'center' })
 const soonTitleWrap = css({
   position: 'absolute',
@@ -112,9 +111,8 @@ const tagStyle = css({ rounded: 'full', bg: 'ink/5', px: '2', py: '0.5', fontSiz
             {{ item.title }}
           </ark.span>
         </ark.span>
-        <ark.span :class="['play-shimmer', fill]" :style="{ pointerEvents: 'none' }" aria-hidden="true" />
         <ark.span :class="soonBadge">
-          <ark.span :class="['play-dot', dot]" aria-hidden="true" />
+          <ark.span :class="dot" aria-hidden="true" />
           Coming soon
         </ark.span>
       </template>
@@ -167,33 +165,3 @@ const tagStyle = css({ rounded: 'full', bg: 'ink/5', px: '2', py: '0.5', fontSiz
   </component>
 </template>
 
-<style scoped>
-.play-shimmer {
-  background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 5%) 50%, transparent 58%);
-  background-size: 220% 100%;
-  animation: play-shimmer 4s linear infinite;
-}
-.play-dot {
-  animation: play-pulse 1.8s ease-in-out infinite;
-}
-@keyframes play-shimmer {
-  to {
-    background-position: -220% 0;
-  }
-}
-@keyframes play-pulse {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .play-shimmer,
-  .play-dot {
-    animation: none;
-  }
-}
-</style>

@@ -363,7 +363,7 @@ const pagerDot = css({
             >
               <ark.span :class="stackMark">{{ s.mark }}</ark.span>
             </ark.span>
-            <ark.span v-if="unseen" :class="[stackDot, 'instants-dot']" aria-hidden="true" />
+            <ark.span v-if="unseen" :class="stackDot" aria-hidden="true" />
             <ark.span :class="[bubble, 'instants-bubble']" aria-hidden="true">
               <ark.span :class="bubbleKicker">{{ unseen ? 'New post' : "What's new" }}</ark.span>
               <ark.span :class="bubbleTitle">{{
@@ -463,15 +463,11 @@ const pagerDot = css({
 </template>
 
 <style scoped>
-.instants-stack {
-  animation: instants-nudge 7s ease-in-out 2s infinite;
-}
-
 .instants-slide {
   display: block;
   width: 100%;
   height: 100%;
-  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform 0.2s ease;
 }
 
 .instants-stack:hover .instants-slide,
@@ -484,12 +480,12 @@ const pagerDot = css({
   display: block;
   width: 100%;
   height: 100%;
-  animation: instants-float 4.2s ease-in-out infinite;
+  transform: rotate(-6deg);
 }
 
 .instants-card {
   transform: rotate(calc(var(--i) * -8deg)) translateX(calc(var(--i) * -7px));
-  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform 0.2s ease;
 }
 
 .instants-stack:hover .instants-card,
@@ -499,7 +495,6 @@ const pagerDot = css({
 
 .instants-bubble {
   transform-origin: right center;
-  animation: instants-bubble 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.2s both;
 }
 
 .instants-stack:hover .instants-bubble,
@@ -508,75 +503,7 @@ const pagerDot = css({
   transition: transform 0.3s ease;
 }
 
-@keyframes instants-bubble {
-  from {
-    opacity: 0;
-    transform: scale(0.6) translateX(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.instants-dot::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 9999px;
-  border: 2px solid currentColor;
-  opacity: 0;
-  animation: instants-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes instants-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-6deg);
-  }
-  50% {
-    transform: translateY(-9px) rotate(-1deg);
-  }
-}
-
-@keyframes instants-nudge {
-  0%,
-  84%,
-  100% {
-    transform: translateX(0);
-  }
-  88% {
-    transform: translateX(-16px);
-  }
-  92% {
-    transform: translateX(-6px);
-  }
-  96% {
-    transform: translateX(-11px);
-  }
-}
-
-@keyframes instants-ping {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(2);
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .instants-stack,
-  .instants-float,
-  .instants-bubble,
-  .instants-dot::after {
-    animation: none;
-  }
-  .instants-float {
-    transform: rotate(-6deg);
-  }
   .instants-slide,
   .instants-card {
     transition: none;
@@ -600,13 +527,13 @@ const pagerDot = css({
 .instants-leave-active {
   transition:
     opacity 0.35s ease,
-    transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    transform 0.35s ease;
 }
 
 .instants-enter-from,
 .instants-leave-to {
   opacity: 0;
-  transform: translateY(24px) scale(0.96) rotate(-1deg);
+  transform: translateY(12px);
 }
 
 @media (prefers-reduced-motion: reduce) {

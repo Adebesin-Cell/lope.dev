@@ -121,7 +121,6 @@ const roleRows = [
         logo: '/brands/iq.svg',
         label: 'IQ Industries',
         href: 'https://iqindustries.com/',
-        note: "the team I'm working with",
       },
     ],
   },
@@ -133,25 +132,21 @@ const roleRows = [
         color: '#4FD1C5',
         label: 'Chakra UI',
         href: 'https://github.com/chakra-ui/chakra-ui',
-        note: 'core maintainer · say hi to Chakra',
       },
       {
         icon: 'i-logos-pandacss-icon',
         label: 'Panda',
         href: 'https://github.com/chakra-ui/panda',
-        note: 'core maintainer · writes the internals series',
       },
       {
         logo: '/brands/ark.png',
         label: 'Ark UI',
         href: 'https://github.com/chakra-ui/ark',
-        note: 'core maintainer · Ark UI too',
       },
       {
         logo: '/brands/zag.png',
         label: 'Zag',
         href: 'https://github.com/chakra-ui/zag',
-        note: 'core maintainer · Zag as well',
       },
     ],
   },
@@ -163,7 +158,6 @@ const roleRows = [
         logoLight: '/brands/npmx-light.svg',
         label: 'npmx.dev',
         href: 'https://npmx.dev',
-        note: 'contributing here',
       },
     ],
   },
@@ -174,7 +168,6 @@ const roleRows = [
         logo: '/brands/bethelflow.svg',
         label: 'BethelFlow',
         href: 'https://www.bethelflow.com/',
-        note: "what I'm building right now",
       },
     ],
   },
@@ -199,7 +192,7 @@ const roleRows = [
     <ark.p>
       I love building, for other people's problems and my own. I enjoy taking a project from idea to shipped, and I'm
       rarely idle for long. Everything I've made is on my
-      <Chip to="/projects" label="projects" icon="i-lucide-folder-git-2" note="everything I've made" /> page.
+      <Chip to="/projects" label="projects" icon="i-lucide-folder-git-2" /> page.
     </ark.p>
 
     <ark.p>
@@ -208,17 +201,15 @@ const roleRows = [
         href="https://www.bethelflow.com/"
         label="BethelFlow"
         logo="/brands/bethelflow.svg"
-        note="less church admin, more people time"
       />, which takes the manual work out of running a church so churches can spend their time on their people. For fun,
       I tinker with open-source tools in my
       <Chip
         href="https://studio.adebesin.com"
         label="Montcha"
         logo="/brands/montcha.png"
-        note="open-source tinkering, for fun"
       />
       studio and keep experiments in
-      <Chip to="/play" label="play" icon="i-lucide-gamepad-2" note="experiments live here" />.
+      <Chip to="/play" label="play" icon="i-lucide-gamepad-2" />.
     </ark.p>
 
     <ark.p>
@@ -227,20 +218,17 @@ const roleRows = [
         to="/blog/build-once-at-build-time"
         label="series"
         icon="i-lucide-newspaper"
-        note="how Panda CSS works inside"
       />
       on how Panda CSS works inside, and gave my first talk at
       <Chip
         href="https://sailsconf.com/2026/talks/17347112-5f4c-4086-bd0d-013eb2d2ff77"
         label="SailsConf"
         icon="i-lucide-mic"
-        note="my first talk!"
       />. I volunteer with
       <Chip
         href="https://4herfrika.org"
         label="4Herfrika"
         logo="/brands/4herfrika.png"
-        note="volunteering · empowering women"
       />
       because I believe in empowering women. Away from the keyboard: basketball, the gym, cooking and church.
     </ark.p>
