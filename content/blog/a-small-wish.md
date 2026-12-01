@@ -2,8 +2,8 @@
 title: A small wish
 description: "Where BethelFlow is today and where it's going: technology that helps churches stay organised, lead with clarity and grow with confidence."
 seoTitle: "A small wish: two years of building BethelFlow for churches"
-date: 2026-12-02
-draft: true
+date: 2026-12-01
+draft: false
 tag: Essay
 ---
 
