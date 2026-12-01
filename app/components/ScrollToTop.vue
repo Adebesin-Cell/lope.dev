@@ -3,7 +3,6 @@ import { ark } from '@ark-ui/vue/factory'
 import { css } from 'styled-system/css'
 
 const { y } = useWindowScroll()
-const instantsOpen = useState('instants-open', () => false)
 
 const button = css({
   position: 'fixed',
@@ -32,7 +31,7 @@ function scrollToTop() {
 <template>
   <Transition name="scroll-to-top">
     <ark.button
-      v-if="y > 400 && !instantsOpen"
+      v-if="y > 400"
       type="button"
       aria-label="Scroll to top"
       :class="button"
