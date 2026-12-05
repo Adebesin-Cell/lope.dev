@@ -105,14 +105,17 @@ export const getReleases = defineCachedFunction(
       (!orgs.size && !minStars) || orgs.has(p.org.toLowerCase()) || (minStars > 0 && p.stars >= minStars)
 
     const items: GhSearchItem[] = []
-    for (let page = 1; page <= MAX_PAGES; page++) {
-      const search = await $fetch<{ items?: GhSearchItem[] }>(
+    const searchPage = (page: number) =>
+      $fetch<{ items?: GhSearchItem[]; total_count?: number }>(
         `https://api.github.com/search/issues?q=${encodeURIComponent(q)}&per_page=${BATCH}&page=${page}`,
-        { headers, retry: 0 },
-      ).catch(() => ({ items: [] }))
-      items.push(...(search.items ?? []))
-      if ((search.items?.length ?? 0) < BATCH) break
-    }
+        { headers, retry: 0, timeout: 8000 },
+      )
+
+    const first = await searchPage(1)
+    items.push(...(first.items ?? []))
+    const pages = Math.min(MAX_PAGES, Math.ceil((first.total_count ?? 0) / BATCH))
+    const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => searchPage(i + 2)))
+    for (const search of rest) items.push(...(search.items ?? []))
 
     const base = items
       .map((it) => {
