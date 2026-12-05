@@ -124,6 +124,7 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
+    vercel: { functions: { maxDuration: 60 } },
     prerender: {
       crawlLinks: true,
       routes: ['/', '/projects', '/talks', '/giving-talks', '/blog', '/notes', '/feed.xml'],
