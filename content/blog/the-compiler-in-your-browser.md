@@ -2,10 +2,9 @@
 title: Running the Rust compiler in the browser
 description: "Panda's Rust engine ships twice: a native binding for your build, and a WebAssembly binding that runs the same compiler in a browser tab. How the browser one works without a disk, without Node, and without its own copy of the logic."
 seoTitle: "Running Panda's Rust compiler in the browser with WebAssembly"
-date: 2026-12-10
+date: 2026-12-08
 series: Panda internals
 part: 9
-draft: true
 ---
 
 ::subtitle
