@@ -11,7 +11,7 @@ tag: Retrospective
 Spotify does one every year, so I thought, why not me haha.
 ::
 
-![My 2026, wrapped. A looping L for Lope on a coral and sun gradient, with 2026 Wrapped in the corner.](/images/blog/2026-wrapped/cover.svg){loading="eager" fetchpriority="high"}
+![My 2026, wrapped. A looping L for Lope in black on white, with 2026 Wrapped in the corner.](/images/blog/2026-wrapped/cover.svg){loading="eager" fetchpriority="high"}
 
 It's that time of the year, so I'm looking back at what I did in the last 12 months.
 

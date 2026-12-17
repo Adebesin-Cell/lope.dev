@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
-<title id="t">My 2026, wrapped. A looping L for Lope on a coral and sun gradient.</title>
+<title id="t">My 2026, wrapped. A looping L for Lope in black on white.</title>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a4d"/><stop offset="1" stop-color="#ffc24b"/></linearGradient>
 <style>
 .f{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 </style>
 </defs>
-<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="#fafafa"/>
 <g transform="translate(-90,4)"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path id="L" d="M 668 232 C 600 235, 595 150, 660 138 C 722 128, 740 188, 692 218 C 650 246, 622 300, 602 372 C 588 422, 562 456, 520 460 C 470 465, 468 410, 520 414 C 578 420, 618 470, 680 470 C 722 470, 752 452, 764 428" stroke="#fff8ec" stroke-width="30"/>
+<path id="L" d="M 668 232 C 600 235, 595 150, 660 138 C 722 128, 740 188, 692 218 C 650 246, 622 300, 602 372 C 588 422, 562 456, 520 460 C 470 465, 468 410, 520 414 C 578 420, 618 470, 680 470 C 722 470, 752 452, 764 428" stroke="#111111" stroke-width="30"/>
 </g>
 
-<circle cx="764" cy="428" r="21" fill="#fff8ec"/></g>
-<text x="80" y="104" class="f" font-size="22" font-weight="700" letter-spacing="4.4" fill="#fff8ec" opacity=".85">LOPE</text>
-<text x="1120" y="520" text-anchor="end" class="f" font-size="104" font-weight="800" letter-spacing="-4" fill="#fff8ec">2026</text>
-<text x="1129" y="556" text-anchor="end" class="f" font-size="26" font-weight="700" letter-spacing="9" fill="#fff8ec">WRAPPED</text>
+<circle cx="764" cy="428" r="21" fill="#111111"/></g>
+<text x="80" y="104" class="f" font-size="22" font-weight="700" letter-spacing="4.4" fill="#111111" opacity=".85">LOPE</text>
+<text x="1120" y="520" text-anchor="end" class="f" font-size="104" font-weight="800" letter-spacing="-4" fill="#111111">2026</text>
+<text x="1129" y="556" text-anchor="end" class="f" font-size="26" font-weight="700" letter-spacing="9" fill="#111111">WRAPPED</text>
 </svg>
