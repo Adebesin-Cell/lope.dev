@@ -5,7 +5,7 @@ seoTitle: "How to ship a design system with Panda CSS v2: panda lib, build info 
 date: 2026-12-17
 series: Panda internals
 part: 10
-draft: true
+draft: false
 ---
 
 ::subtitle
