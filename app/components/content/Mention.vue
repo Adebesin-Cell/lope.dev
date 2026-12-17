@@ -4,6 +4,7 @@ import { css } from 'styled-system/css'
 const props = defineProps<{
   handle: string
   name?: string
+  href?: string
 }>()
 
 const label = computed(() => props.name ?? props.handle)
@@ -12,7 +13,7 @@ const upper = css({ textTransform: 'uppercase' })
 
 <template>
   <a
-    :href="`https://github.com/${handle}`"
+    :href="href ?? `https://github.com/${handle}`"
     target="_blank"
     rel="noopener"
     class="mention"
@@ -41,18 +42,18 @@ const upper = css({ textTransform: 'uppercase' })
   white-space: nowrap;
   text-decoration: none !important;
   background: color-mix(in srgb, var(--colors-ink) 10%, transparent);
-  color: var(--colors-ink-muted) !important;
+  color: var(--colors-ink) !important;
   transition: background-color 0.2s, color 0.2s;
 }
 .mention:hover {
   background: color-mix(in srgb, var(--colors-ink) 16%, transparent);
-  color: var(--colors-ink) !important;
 }
 .mention-avatar {
   height: 1.5em;
   width: 1.5em;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--colors-ink) 20%, transparent);
   margin: 0 !important;
   display: inline-block;
   vertical-align: middle;

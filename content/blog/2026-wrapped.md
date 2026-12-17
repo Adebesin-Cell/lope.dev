@@ -23,6 +23,11 @@ So this is my 2026, wrapped.
 
 I finished school this year. B.Eng in Computer Engineering at FUTA, with a 2:1. It took five years, and ASUU did a number on us along the way 😅 Fun fact: I got a 5.00 in my Industrial Training semester, and I'm still happy about that one.
 
+::photos
+![Me in my blue convocation gown, smiling and holding up my cap while sheets of paper fly around me.](/images/blog/2026-wrapped/convocation.jpg)
+![Me in a pinstripe suit with the convocation hood over one shoulder, standing beside my gown and cap on a stand.](/images/blog/2026-wrapped/convocation-2.jpg)
+::
+
 The full story deserves its own post. I'm still writing it, and I hope to finish it before the year ends, or at least in the first quarter of 2027.
 
 ## Open source
@@ -53,7 +58,7 @@ We shipped way more than I can fit here, though. Every project in the Chakravers
 
 ## BethelFlow
 
-BethelFlow is my baby. It turned one this year, and I'm its CTO. Churches across Nigeria, the UK, Italy and Germany now run real Sundays on it, checking people in and welcoming first-timers.
+[BethelFlow](https://www.bethelflow.com/) is my baby. It turned one this year, and I'm its CTO. Churches across Nigeria, the UK, Italy and Germany now run real Sundays on it, checking people in and welcoming first-timers.
 
 The first-timers are the part I care about most. Every one of them is someone who might have walked out after service and never come back, and now a church knows them by name. Things like that, and automated messaging, are what make a church a better place, on infrastructure it can rely on.
 
@@ -67,7 +72,7 @@ The most read post was [Running the Rust compiler in the browser](/blog/the-comp
 
 One big surprise was opening PostHog and seeing thousands of hits in one hour, and I was like, what happened? Most of it turned out to be email link checkers, but close to 500 real people have read it since, which is way more than I expected.
 
-My reason for starting the series was simple. I'd watched a lot of developers write about what they maintain, like [Dan Abramov](https://overreacted.io) on React, [Anthony Fu](https://antfu.me) on the tools he builds and [Daniel Roe](https://roe.dev) and [Hugo Richard](https://github.com/HugoRCD) on Nuxt. They write about what they build, show you how they think, and build a community around it along the way. I wanted the same for mine. I wanted to show people what Panda actually looks like on the inside, and clear up the misconceptions. That goes for humans and for agents, since there's a human behind every agent too. The code is open source, but reading code doesn't tell you why it was written that way. Someone still has to walk through it and explain the judgement calls, and I think that's also what gives agents good reasons to trust it. The docs cover a lot, but not everything belongs in docs.
+My reason for starting the series was simple. I'd watched a lot of developers write about what they maintain, like :mention{handle="gaearon" name="Dan Abramov" href="https://overreacted.io"} on React, :mention{handle="antfu" name="Anthony Fu" href="https://antfu.me"} on the tools he builds and :mention{handle="danielroe" name="Daniel Roe" href="https://roe.dev"} and :mention{handle="HugoRCD" name="Hugo Richard" href="https://hugorcd.com"} on Nuxt. They write about what they build, show you how they think, and build a community around it along the way. I wanted the same for mine. I wanted to show people what Panda actually looks like on the inside, and clear up the misconceptions. That goes for humans and for agents, since there's a human behind every agent too. The code is open source, but reading code doesn't tell you why it was written that way. Someone still has to walk through it and explain the judgement calls, and I think that's also what gives agents good reasons to trust it. The docs cover a lot, but not everything belongs in docs.
 
 It also made me consistent. I always had plans to write, but not always a topic, and what better topic than [the thing I maintain](/blog/practice-what-you-maintain)?
 
@@ -88,9 +93,9 @@ I also wrote 10 posts on the ecosystem blogs:
 
 ## Talks and events
 
-I gave two talks this year. One at SailsConf on rebuilding Panda's engine, and a brand new one on Ark UI as a behaviour layer for VueVerse.
+I gave [two talks](/talks) this year. One at SailsConf on rebuilding Panda's engine, and a brand new one on Ark UI as a behaviour layer for VueVerse, a Vue community in India. Both were remote.
 
-I also showed up in person more: OCX Africa, Stride, and Celebration Church International's Reboot Camp, which I didn't know I needed haha. It was really a blessing.
+I also showed up in person more: OCX Africa ([day 1](/blog/ocx-africa-day-1) and [day 2](/blog/ocx-africa-day-2)), Stride, and Celebration Church International's Reboot Camp, which I didn't know I needed haha. It was really a blessing.
 
 ## Giving back
 
@@ -110,7 +115,7 @@ This one is kind of funny. When I first drafted this, I was one book short of my
 
 The three: The Silent Patient by Alex Michaelides, Around the World in 80 Days by Jules Verne, and Thirteen. The Silent Patient was so good, I gave it 8.7.
 
-Thirteen was mind-blowing. Kane was fascinating, and Eddie was really, really good. I think I spent 20 minutes finishing the last 25% of it. I gave it 8.5. The scariest part isn't the man Kane, or even Holten. It's that you can be innocent and the evidence says otherwise. If anything, I'd have preferred the ending left on a cliff. Maybe Kane escaped 😅
+Thirteen was mind-blowing. Kane was fascinating, and Eddie was really, really good. I think I spent 200 minutes finishing the last 25% of it. I gave it 8.5. The scariest part isn't the man Kane, or even Holten. It's that you can be innocent and the evidence says otherwise. If anything, I'd have preferred the ending left on a cliff. Maybe Kane escaped 😅
 
 My longest reading streak was 10 days.
 
@@ -132,7 +137,7 @@ I also stepped away from social media for most of the year, apart from posting w
 
 Finishing school, and my family being proud of what it took to get there.
 
-[Sage](https://adebayosegun.com) making me a maintainer. Someone the React world trusts, trusted me with Chakra.
+:mention{handle="segunadebayo" name="Sage"} making me a maintainer. Someone the React world trusts, trusted me with Chakra.
 
 And the BethelFlow team, finally in one room.
 
