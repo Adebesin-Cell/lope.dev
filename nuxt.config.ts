@@ -91,6 +91,8 @@ export default defineNuxtConfig({
     spotifyClientId: '',
     spotifyClientSecret: '',
     spotifyRefreshToken: '',
+    traktClientId: '',
+    traktUsername: '',
     public: {
       githubUser: 'Adebesin-Cell',
       siteUrl:

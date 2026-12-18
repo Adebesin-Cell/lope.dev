@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ark } from '@ark-ui/vue/factory'
 import { css } from 'styled-system/css'
-import { media, type MediaType } from '~~/shared/data/media'
+import { media, type MediaRecord, type MediaType } from '~~/shared/data/media'
 
 usePageSeo({
   title: 'Media — Adebesin Tolulope',
@@ -9,7 +9,20 @@ usePageSeo({
 })
 
 const { data: topTracks } = await useFetch('/api/spotify', { default: () => [] })
-const lists = computed(() => ({ ...media, song: [...topTracks.value, ...media.song] }))
+const { data: watched } = await useFetch('/api/trakt', { default: () => ({ anime: [], series: [], movie: [] }) })
+
+function merge(own: MediaRecord[], fetched: MediaRecord[]) {
+  const seen = new Set(own.map((m) => m.name.toLowerCase()))
+  return [...own, ...fetched.filter((m) => !seen.has(m.name.toLowerCase()))]
+}
+
+const lists = computed(() => ({
+  ...media,
+  anime: merge(media.anime, watched.value.anime),
+  series: merge(media.series, watched.value.series),
+  movie: merge(media.movie, watched.value.movie),
+  song: merge(media.song, topTracks.value),
+}))
 const types = computed(() => (Object.keys(lists.value) as MediaType[]).filter((t) => lists.value[t].length))
 const route = useRoute()
 const type = computed(() => {
