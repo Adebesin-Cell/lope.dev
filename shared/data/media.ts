@@ -24,7 +24,10 @@ export const media: Record<MediaType, MediaRecord[]> = {
     { name: 'Around the World in 80 Days', creator: 'Jules Verne' },
   ],
   movie: [],
-  series: [],
+  series: [
+    { name: 'From', creator: 'John Griffin', note: 'Watching' },
+    { name: 'iZombie', creator: 'Rob Thomas, Diane Ruggiero-Wright', note: 'Want to rewatch' },
+  ],
   game: [
     { name: 'Genshin Impact', creator: 'HoYoverse' },
     { name: 'Beach Buggy Racing', creator: 'Vector Unit' },
