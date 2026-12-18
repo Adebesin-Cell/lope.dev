@@ -24,6 +24,10 @@ const hideScheduled = useRuntimeConfig().public.vercelEnv === 'production'
 if (!post.value || (hideScheduled && isScheduled(post.value)))
   throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
 
+const art = useState(`post-art:${route.path}`, () =>
+  post.value?.art === 'random' ? (Math.random() > 0.5 ? 'plum' : 'dots') : (post.value?.art ?? 'plum'),
+)
+
 const postUrl = computed(() => `https://${host}${route.path}`)
 const shareTitle = computed(() => post.value?.title ?? '')
 const canonicalUrl = computed(() => post.value?.canonical || postUrl.value)
@@ -69,7 +73,7 @@ useHead(() => ({
         url: postUrl.value,
         datePublished: post.value?.date,
         dateModified: post.value?.updated ?? post.value?.date,
-        inLanguage: 'en',
+        inLanguage: post.value?.lang ?? 'en',
         image: ogImage.value,
         author: { '@type': 'Person', name: 'Adebesin Tolulope', alternateName: 'Lope', url: `https://${host}` },
         publisher: { '@type': 'Person', name: 'Adebesin Tolulope', url: `https://${host}` },
@@ -156,6 +160,17 @@ const faint = css({ color: 'ink.faint' })
 const metaLink = css({ textDecoration: 'underline', _hover: { color: 'ink' } })
 const mediumLink = css({ color: 'ink.faint', textDecoration: 'underline', _hover: { color: 'ink.muted' } })
 const proseClass = prose()
+const draftNote = css({
+  mb: '8',
+  px: '4',
+  py: '2',
+  rounded: 'md',
+  borderWidth: '1px',
+  borderStyle: 'dashed',
+  borderColor: 'ink/20',
+  fontSize: 'sm',
+  color: 'ink.muted',
+})
 const share = css({
   mt: '14',
   pt: '6',
@@ -184,6 +199,8 @@ const discuss = css({ color: 'ink', textDecoration: 'underline', _hover: { color
 
 <template>
   <ark.article v-if="post" class="prose-article">
+    <ArtDots v-if="art === 'dots'" :key="route.path" />
+    <ArtPlum v-else :key="route.path" />
     <NuxtLink to="/blog" :class="back">
       <ark.span class="i-lucide-arrow-left" aria-hidden="true" />
       Back to blog
@@ -234,7 +251,11 @@ const discuss = css({ color: 'ink', textDecoration: 'underline', _hover: { color
       </ark.div>
     </ark.header>
 
-    <ContentRenderer :value="post" :class="['prose-content', proseClass]" />
+    <ark.p v-if="post.draft" :class="draftNote"
+      >This is a draft post, the content may be incomplete. Please check back later.</ark.p
+    >
+
+    <ContentRenderer :value="post" :lang="post.lang" :class="['prose-content', proseClass]" />
     <span ref="endEl" aria-hidden="true" />
 
     <SeriesCard v-if="post.series" :name="post.series" />

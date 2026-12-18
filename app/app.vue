@@ -17,6 +17,7 @@ defineOgImage('Default.takumi', { host })
 </script>
 
 <template>
+  <NuxtLoadingIndicator color="var(--colors-ink-faint)" :height="2" />
   <NuxtRouteAnnouncer />
   <NuxtLayout>
     <NuxtPage />

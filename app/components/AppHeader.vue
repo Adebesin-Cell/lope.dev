@@ -10,6 +10,7 @@ const links = [
   { to: '/projects', label: 'Projects', icon: 'i-lucide-folder-git-2' },
   { to: '/play', label: 'Play', icon: 'i-lucide-gamepad-2' },
   { to: '/talks', label: 'Talks', icon: 'i-lucide-mic' },
+  { to: '/media', label: 'Media', icon: 'i-lucide-headphones' },
 ]
 
 const icons = [

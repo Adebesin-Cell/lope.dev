@@ -33,6 +33,18 @@ function onClick(e: MouseEvent) {
   open(img)
 }
 
+function zoomables() {
+  return [...document.querySelectorAll<HTMLImageElement>('main .prose-content img')].filter((img) => !img.closest('a'))
+}
+
+function step(by: number) {
+  if (!active.value) return false
+  const imgs = zoomables()
+  const next = imgs[imgs.indexOf(active.value) + by]
+  if (next) open(next)
+  return !!next
+}
+
 function markCursors() {
   const imgs = document.querySelectorAll<HTMLImageElement>('main .prose-content img')
   imgs.forEach((img) => {
@@ -50,6 +62,17 @@ onBeforeUnmount(() => {
   if (!import.meta.client) return
   document.removeEventListener('click', onClick)
   document.body.style.overflow = ''
+})
+
+const route = useRoute()
+watch(() => route.path, close)
+
+onKeyStroke('ArrowRight', (e) => {
+  if (step(1)) e.preventDefault()
+})
+
+onKeyStroke('ArrowLeft', (e) => {
+  if (step(-1)) e.preventDefault()
 })
 
 onKeyStroke('Escape', (e) => {
@@ -101,7 +124,7 @@ const image = css({ maxH: '[90vh]', maxW: '[90vw]', objectFit: 'contain' })
         style="cursor: zoom-out"
         @click="close"
       >
-        <img :src="src" :alt="alt" :class="image" style="cursor: zoom-out" />
+        <ark.img :src="src" :alt="alt" :class="image" style="cursor: zoom-out" />
       </ark.div>
     </Transition>
   </Teleport>

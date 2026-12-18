@@ -26,6 +26,7 @@ const skip = css({
   },
 })
 const route = useRoute()
+const isPost = computed(() => route.name === 'blog-slug')
 const main = css({
   position: 'relative',
   mx: 'auto',
@@ -40,7 +41,7 @@ const main = css({
   <ark.div :class="shell">
     <ark.a href="#main" :class="skip"> Skip to content </ark.a>
     <DotBackground />
-    <ArtPlum />
+    <ArtPlum v-if="!isPost" />
     <AppHeader />
     <TocNav />
     <ark.main id="main" :class="main">
