@@ -12,7 +12,6 @@ const DOT_COLOR = '136, 136, 136'
 const el = ref<HTMLCanvasElement | null>(null)
 const size = reactive(useWindowSize())
 
-// ponytail: sine field stands in for simplex noise; add simplex-noise if the motion reads too regular
 function field(x: number, y: number, t: number) {
   return Math.sin(x / SCALE + t) * Math.cos(y / SCALE - t * 0.7) + Math.sin((x + y) / (SCALE * 1.7) + t * 1.3) * 0.5
 }
