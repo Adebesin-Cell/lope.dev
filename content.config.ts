@@ -17,6 +17,7 @@ export default defineContentConfig({
         placeLink: z.string().optional(),
         lang: z.string().optional(),
         draft: z.boolean().optional(),
+        art: z.enum(['plum', 'dots', 'random']).optional(),
         canonical: z.string().optional(),
         series: z.string().optional(),
         part: z.number().optional(),
