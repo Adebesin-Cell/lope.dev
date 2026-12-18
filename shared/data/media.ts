@@ -25,6 +25,10 @@ export const media: Record<MediaType, MediaRecord[]> = {
   ],
   movie: [],
   series: [],
-  game: [],
+  game: [
+    { name: 'Genshin Impact', creator: 'HoYoverse' },
+    { name: 'Beach Buggy Racing', creator: 'Vector Unit' },
+    { name: 'FIFA', creator: 'EA Sports' },
+  ],
   song: [],
 }
