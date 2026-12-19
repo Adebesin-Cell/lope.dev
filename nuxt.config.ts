@@ -91,6 +91,11 @@ export default defineNuxtConfig({
     pdsAppPassword: '',
     amaSecret: '',
     amaAdminPassword: '',
+    spotifyClientId: '',
+    spotifyClientSecret: '',
+    spotifyRefreshToken: '',
+    traktClientId: '',
+    traktUsername: '',
     public: {
       githubUser: 'Adebesin-Cell',
       siteUrl:

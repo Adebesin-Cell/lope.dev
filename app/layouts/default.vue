@@ -26,7 +26,7 @@ const skip = css({
   },
 })
 const route = useRoute()
-const isPost = computed(() => /^\/blog\/(?!series\/)[^/]+\/?$/.test(route.path))
+const isPost = computed(() => route.name === 'blog-slug')
 const main = css({
   position: 'relative',
   mx: 'auto',
@@ -40,10 +40,8 @@ const main = css({
 <template>
   <ark.div :class="shell">
     <ark.a href="#main" :class="skip"> Skip to content </ark.a>
-    <template v-if="!isPost">
-      <DotBackground />
-      <ArtPlum />
-    </template>
+    <DotBackground />
+    <ArtPlum v-if="!isPost" />
     <AppHeader />
     <TocNav />
     <ark.main id="main" :class="main">

@@ -16,6 +16,7 @@ export default defineSitemapEventHandler(async (event) => {
     { loc: '/blog' },
     { loc: '/notes' },
     { loc: '/releases' },
+    { loc: '/media' },
     ...series.map((loc) => ({ loc })),
     ...original.map((p) => {
       const lastmod = p.date
