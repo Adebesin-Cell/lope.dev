@@ -1,44 +1,28 @@
 <script setup lang="ts">
 import { ark } from '@ark-ui/vue/factory'
+import { Toc, type TocItemData } from '@ark-ui/vue/toc'
 import { css } from 'styled-system/css'
 
-interface TocItem {
-  id: string
+interface Item extends TocItemData {
   text: string
 }
 
 const route = useRoute()
-const items = ref<TocItem[]>([])
-const activeId = ref('')
-let observer: IntersectionObserver | null = null
+const items = ref<Item[]>([])
 
-// Build the table of contents from whatever the current page exposes:
-// explicit [data-toc] markers (project/blog sections) or prose headings.
 function collect() {
   const main = document.querySelector('main')
-  if (!main) {
-    items.value = []
-    return
-  }
-
-  const els = Array.from(main.querySelectorAll<HTMLElement>('[data-toc][id], .prose-content :where(h2, h3)[id]'))
+  const els = main
+    ? Array.from(main.querySelectorAll<HTMLElement>('[data-toc][id], .prose-content :where(h2, h3, h4)[id]'))
+    : []
 
   items.value = els
-    .map((el) => ({ id: el.id, text: el.dataset.toc || el.textContent?.trim() || '' }))
-    .filter((i) => i.id && i.text)
-
-  observer?.disconnect()
-  if (!els.length) return
-
-  observer = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) activeId.value = (e.target as HTMLElement).id
-      }
-    },
-    { rootMargin: '-10% 0px -75% 0px' },
-  )
-  els.forEach((el) => observer!.observe(el))
+    .map((el) => ({
+      value: el.id,
+      text: el.dataset.toc || el.textContent?.trim() || '',
+      depth: /^H[234]$/.test(el.tagName) ? Number(el.tagName[1]) : 2,
+    }))
+    .filter((i) => i.value && i.text)
 }
 
 onMounted(() => nextTick(collect))
@@ -46,59 +30,70 @@ watch(
   () => route.fullPath,
   () => nextTick(collect),
 )
-onBeforeUnmount(() => observer?.disconnect())
 
-const nav = css({ position: 'fixed', insetStart: '5', top: '24', zIndex: '40', display: { base: 'none', lg: 'block' } })
+const root = css({ position: 'fixed', insetStart: '5', top: '24', zIndex: '40', display: { base: 'none', lg: 'block' } })
 const trigger = css({ display: 'grid', placeItems: 'center', w: '9', h: '9', color: 'ink.muted' })
 const triggerIcon = css({ fontSize: 'lg' })
 const panel = css({
   position: 'absolute',
   insetStart: '0',
   top: '[100%]',
-  minW: '48',
-  maxW: '64',
-  maxH: '[70vh]',
-  overflow: 'auto',
-  pt: '3',
+  w: { lg: '52', xl: '72' },
+  maxH: '[calc(100vh-10rem)]',
+  overflowY: 'auto',
+  pt: '2',
+  pb: '5',
+  ps: '2',
   pe: '4',
 })
-const link = css({
-  display: 'block',
-  truncate: true,
-  py: '1',
-  fontSize: 'sm',
-  color: 'ink.faint',
-  transition: 'colors',
-  _hover: { color: 'ink' },
+const row = css({
+  mt: '2',
+  lineHeight: '[1.5]',
+  '&[data-depth="3"]': { ps: '[0.8rem]' },
+  '&[data-depth="4"]': { ps: '[1.6rem]' },
 })
-const current = css({ color: 'ink', fontWeight: 'medium' })
+const link = css({
+  display: 'inline',
+  fontSize: 'sm',
+  color: 'ink.muted',
+  textDecoration: 'underline',
+  textDecorationColor: 'transparent',
+  textUnderlineOffset: '4px',
+  boxDecorationBreak: 'clone',
+  px: '0.5',
+  mx: '-0.5',
+  rounded: 'sm',
+  transition: 'colors',
+  _hover: { color: 'ink', textDecorationColor: 'ink/60' },
+  '&[data-active]': { color: 'ink' },
+})
 </script>
 
 <template>
   <ClientOnly>
-    <ark.nav v-if="items.length" :class="['toc-nav', nav]" aria-label="On this page">
+    <Toc.Root
+      v-if="items.length"
+      :items="items"
+      :multiple="false"
+      root-margin="-10% 0px -75% 0px"
+      :class="['toc-nav', root]"
+    >
       <ark.button type="button" :class="['toc-trigger', trigger]" aria-label="On this page">
         <ark.span :class="['i-lucide-menu', triggerIcon]" aria-hidden="true" />
       </ark.button>
 
-      <ark.ul :class="['toc-panel', panel]">
-        <ark.li v-for="i in items" :key="i.id">
-          <ark.a
-            :href="`#${i.id}`"
-            :class="[link, activeId === i.id && current]"
-            :aria-current="activeId === i.id ? 'true' : undefined"
-          >
-            {{ i.text }}
-          </ark.a>
-        </ark.li>
-      </ark.ul>
-    </ark.nav>
+      <Toc.Nav aria-label="On this page">
+        <Toc.List :class="['toc-panel', panel]">
+          <Toc.Item v-for="i in items" :key="i.value" :item="i" :class="row">
+            <Toc.Link :href="`#${i.value}`" :class="link">{{ i.text }}</Toc.Link>
+          </Toc.Item>
+        </Toc.List>
+      </Toc.Nav>
+    </Toc.Root>
   </ClientOnly>
 </template>
 
 <style scoped>
-/* antfu-style: borderless, faint hamburger that brightens on hover/focus while
-   the section list reveals directly beneath it. */
 .toc-trigger {
   opacity: 0.35;
   transition: opacity 0.2s ease;
