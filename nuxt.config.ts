@@ -23,7 +23,10 @@ export default defineNuxtConfig({
   content: {
     build: {
       markdown: {
-        highlight: { langs: ['cpp', 'js', 'tsx', 'jsx', 'css', 'json', 'rust', 'mdx'] },
+        highlight: {
+          theme: { default: 'vitesse-light', dark: 'vitesse-dark' },
+          langs: ['cpp', 'js', 'tsx', 'jsx', 'css', 'json', 'rust', 'mdx'],
+        },
       },
       transformers: ['~~/transformers/image-size'],
     },

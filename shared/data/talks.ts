@@ -11,6 +11,15 @@ export interface GivenTalk {
 
 export const givenTalks: GivenTalk[] = [
   {
+    title: 'Ark UI v6 for Vue',
+    subtitle: 'The behaviour layer, built for you',
+    event: 'VueVerse Online Connect 5',
+    eventUrl: 'https://luma.com/g3p6tz2t',
+    date: '2026-12-17',
+    location: 'Online',
+    pdf: '/slides/ark-ui-v6-for-vue.pdf',
+  },
+  {
     title: "Rebuilding Panda's Engine",
     subtitle: 'Rust, WebAssembly, and 37× faster extraction',
     event: 'SailsConf',

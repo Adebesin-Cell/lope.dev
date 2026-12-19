@@ -43,7 +43,8 @@ function onScroll() {
       return
     target = null
   }
-  active.value = Math.min(props.slides.length - 1, Math.max(0, Math.round(at)))
+  const end = track.value.scrollLeft + track.value.clientWidth >= track.value.scrollWidth - 2
+  active.value = end ? last.value : Math.min(last.value, Math.max(0, Math.round(at)))
 }
 
 onBeforeUnmount(() => clearTimeout(release))
@@ -85,6 +86,7 @@ const hasCaptions = computed(() => props.slides.some(s => s.caption))
 const frame = css({
   '--w': 'min(720px, 86vw)',
   '--gap': '16px',
+  '--edge': 'max(1.5rem, calc((100vw - 45rem) / 2))',
   width: '[100vw]',
   ml: '[calc(50% - 50vw)]',
   my: '10',
@@ -96,7 +98,8 @@ const strip = css({
   overflowX: 'auto',
   scrollSnapType: '[x mandatory]',
   scrollbarWidth: 'none',
-  px: '[calc(50vw - var(--w) / 2)]',
+  px: 'var(--edge)',
+  scrollPaddingInline: 'var(--edge)',
   outline: 'none',
   '&::-webkit-scrollbar': { display: 'none' },
   _focusVisible: { '& [data-active=true]': { outline: '[2px solid]', outlineColor: 'ink', outlineOffset: '[3px]' } },
@@ -106,25 +109,22 @@ const slide = css({
   flex: 'none',
   width: 'var(--w)',
   aspectRatio: 'var(--ratio)',
-  scrollSnapAlign: 'center',
+  scrollSnapAlign: 'start',
   rounded: 'xl',
   overflow: 'hidden',
   bg: 'ink/5',
-  transition: '[opacity 0.3s ease]',
-  '&[data-active=false]': { opacity: 0.4 },
-  _motionReduce: { transition: '[none]' },
   '& img': { width: 'full', height: 'full', objectFit: 'cover', display: 'block', m: '0' },
 })
 
 const bar = css({
   display: 'grid',
   gridTemplateColumns: '[auto 4rem auto]',
-  justifyContent: 'center',
+  justifyContent: 'start',
   alignItems: 'center',
   columnGap: '4',
   rowGap: '2',
   mt: '4',
-  px: '4',
+  px: 'var(--edge)',
 })
 
 const btn = css({
@@ -153,10 +153,10 @@ const count = css({
 
 const caption = css({
   gridColumn: '[1 / -1]',
-  justifySelf: 'center',
+  justifySelf: 'start',
   width: '[min(100%, 32rem)]',
   minHeight: { base: '[3lh]', sm: '[2lh]' },
-  textAlign: 'center',
+  textAlign: 'start',
   fontSize: 'sm',
   lineHeight: 'snug',
   textWrap: 'balance',
