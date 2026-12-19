@@ -225,14 +225,13 @@ const mainCount = computed(() => parts.value.filter((p) => isMainPart(p.part)).l
     :data-full="full ? '' : undefined"
     :aria-label="`${name} series`"
   >
-    <ark.div :class="head">
-      <ark.span v-if="full" :class="label">{{ name }}</ark.span>
-      <NuxtLink v-else :to="seriesPath(name)" :class="cx(label, labelLink)">{{ name }}</NuxtLink>
+    <ark.div v-if="!full" :class="head">
+      <NuxtLink :to="seriesPath(name)" :class="cx(label, labelLink)">{{ name }}</NuxtLink>
       <ark.span :class="rule" aria-hidden="true" />
       <ark.span :class="count">{{ mainCount }} {{ mainCount === 1 ? 'part' : 'parts' }}</ark.span>
     </ark.div>
 
-    <ark.input
+    <input
       v-if="expanded && parts.length > FILTER_FROM"
       v-model="query"
       type="search"
