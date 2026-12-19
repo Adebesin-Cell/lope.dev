@@ -29,6 +29,9 @@ export const media: Record<MediaType, MediaRecord[]> = {
     { name: 'Not a Penny More, Not a Penny Less', creator: 'Jeffrey Archer' },
     { name: 'Kane and Abel', creator: 'Jeffrey Archer' },
     { name: 'Around the World in 80 Days', creator: 'Jules Verne' },
+    { name: 'Thirteen', creator: 'Steve Cavanagh' },
+    { name: 'The Silent Patient', creator: 'Alex Michaelides' },
+    { name: 'Saving Noah', creator: 'Lucinda Berry', note: 'Reading' },
   ],
   movie: [],
   series: [
