@@ -16,11 +16,19 @@ For a long time, my way of doing that was by hand. I'd write the notes myself, a
 
 But work meetings are different. There are usually a lot of people speaking, from all over, and sometimes I'm not fully awake yet. I haven't had my coffee, and it's like, "Okay, how do I actually get all of this?" Hmm.
 
-Tbf, I never really explored other ways. Slack calls can't be recorded, so you can't keep a record of them anyway. I just left it as a gray area. Sigh.
+Tbf, I never really explored other ways. Slack and Discord calls can't be recorded, so you can't keep a record of them anyway. I just left it as a gray area. Sigh.
 
 ## My friend and his Pi
 
-Then my friend Marvel showed us his setup. He has a Raspberry Pi that runs his cron jobs and a couple of things we use in our workspace, and he'd just added a new service to it: it recorded every call on his computer, across every app, and gave him a summary. TL;DR, key points, decisions, action items, the audio right under it. Very, very nice setup.
+Then my friend :mention{handle="MarvelNwachukwu" name="Marvel"} showed us his setup. He has a Raspberry Pi that runs his cron jobs and a couple of things we use in our workspace, and he'd just added a new service to it: it recorded every call on his computer, across every app, and gave him a summary. TL;DR, key points, decisions, action items, the audio right under it. Very, very nice setup.
+
+::tweet{conversation="none"}
+[Marvel on his self-hosted Pi](https://twitter.com/marvel_codes/status/2126786798710083703)
+::
+
+::tweet{conversation="none"}
+[Marvel on backing up his Pi to GitHub](https://twitter.com/marvel_codes/status/2126913928324121011)
+::
 
 Is this what you call being tempted by an angel? 😇
 

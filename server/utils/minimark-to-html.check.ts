@@ -46,7 +46,11 @@ const callout = minimarkToHtml({
 assert.strictEqual(callout, '<blockquote><p><strong>Quick disclaimer</strong></p><p>I ask first.</p></blockquote>')
 assert.match(minimarkToHtml({ value: [['callout', {}, ['p', {}, 'x']]] }), /<strong>Note<\/strong>/)
 
+const tweet = minimarkToHtml({ value: [['tweet', { conversation: 'none' }, ['p', {}, ['a', { href: 'https://twitter.com/a/status/1' }, 'A post']]]] })
+
+assert.strictEqual(tweet, '<blockquote><p><a href="https://twitter.com/a/status/1">A post</a></p></blockquote>')
+
 assert.strictEqual(minimarkToHtml(null), '')
 assert.strictEqual(minimarkToHtml({}), '')
 
-console.log('ok, guide + step + clip + subtitle + callout serialize')
+console.log('ok, guide + step + clip + subtitle + callout + tweet serialize')
