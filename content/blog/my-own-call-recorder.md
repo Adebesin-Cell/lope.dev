@@ -100,7 +100,7 @@ I was like, "I think I should sync something," so I connected it to my calendar.
 
 Quick huddles aren't on my calendar, so for those it waits for my mic to turn on and asks then.
 
-I also added a button to my Dock. One click starts a recording. If one is already going, it shows how long it's been running and lets me stop it.
+I also added a button to my Dock. One click starts a recording. If one is already going, it shows how long it's been running and lets me stop it. Whichever way I start or stop it, it all goes through the same switch, and the transcript and summary kick off by themselves.
 
 The first time I clicked it, macOS blocked it, because the button needed its own permission to record audio. So I allowed it, and now it works.
 
