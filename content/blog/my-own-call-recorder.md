@@ -16,7 +16,7 @@ For a long time, my way of doing that was by hand. I'd write the notes myself, a
 
 But work meetings are different. There are usually a lot of people speaking, from all over, and sometimes I'm not fully awake yet. I haven't had my coffee, and it's like, "Okay, how do I actually get all of this?" Hmm.
 
-Tbf, I never really explored other ways. Slack calls can't be recorded, so you can't keep a record of them anyway. I just left it as a gray area. Sigh.
+Tbf, I never really explored other ways. Slack and Discord calls can't be recorded, so you can't keep a record of them anyway. I just left it as a gray area. Sigh.
 
 ## My friend and his Pi
 
