@@ -82,15 +82,17 @@ Once I lined the two tracks up, a small Python script does the cleanup. The echo
 
 ## Forgetting to press start
 
-The next morning, I joined a call and forgot to start recording. Some minutes in, someone mentioned my name, and I had no notes of anything before it. Yikes 😬
+In the morning, I joined a call and forgot to press record. Some minutes in, someone mentioned my name, and I had no notes of anything before that, so it was surprising. The recorder was fine. I just didn't have the time to start it.
 
-The recorder was fine. I just never started it. So this time the fix wasn't the recording. It was remembering.
+I was like, "I think I should sync something," so I connected it to my calendar. Now whenever a meeting is about to start, I get a chime, and a pop-up asks if I want to record.
 
-Now it watches my calendar. When a meeting is about to start, I get a chime and a pop-up asking if I want to record, and the note gets the meeting's name. For calls that aren't on my calendar, like a quick huddle, it notices when my mic turns on and asks the same thing.
+![The Call Recorder pop-up: "Weekly sync is starting. Record it?" with Not now and Record buttons.](/images/blog/my-own-call-recorder/record-prompt.webp)
 
-There's also a button in my Dock now. If nothing is recording, one click starts it. If something is, it tells me how long it's been going and lets me stop it.
+Quick huddles aren't on my calendar, so for those it waits for my mic to turn on and asks then.
 
-Even that took a minute. The first time I clicked Record, macOS blocked it, because the button needed its own permission to record audio. One more Allow button 🙃
+I also added a button to my Dock. One click starts a recording. If one is already going, it shows how long it's been running and lets me stop it.
+
+The first time I clicked it, macOS blocked it, because the button needed its own permission to record audio. So I allowed it, and now it works.
 
 ## Voila
 
