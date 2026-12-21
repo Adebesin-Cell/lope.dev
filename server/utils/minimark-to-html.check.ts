@@ -39,7 +39,14 @@ const subtitle = minimarkToHtml({ value: [['subtitle', {}, ['p', {}, 'What Panda
 
 assert.strictEqual(subtitle, '<p>What Panda figures out.</p>')
 
+const callout = minimarkToHtml({
+  value: [['callout', { type: 'important', title: 'Quick disclaimer' }, ['p', {}, 'I ask first.']]],
+})
+
+assert.strictEqual(callout, '<blockquote><p><strong>Quick disclaimer</strong></p><p>I ask first.</p></blockquote>')
+assert.match(minimarkToHtml({ value: [['callout', {}, ['p', {}, 'x']]] }), /<strong>Note<\/strong>/)
+
 assert.strictEqual(minimarkToHtml(null), '')
 assert.strictEqual(minimarkToHtml({}), '')
 
-console.log('ok, guide + step + clip + subtitle serialize')
+console.log('ok, guide + step + clip + subtitle + callout serialize')
