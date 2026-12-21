@@ -54,6 +54,12 @@ function componentToHtml(tag: string, props: Record<string, unknown> | undefined
       .join('')
   }
 
+  if (tag === 'callout') {
+    const type = attr(props, 'type') || 'note'
+    const title = attr(props, 'title') || type.charAt(0).toUpperCase() + type.slice(1)
+    return `<blockquote><p><strong>${title}</strong></p>${body}</blockquote>`
+  }
+
   if (tag === 'clip') {
     const src = attr(props, 'src')
     const poster = attr(props, 'poster')
