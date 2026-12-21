@@ -6,7 +6,7 @@ draft: true
 ---
 
 ::subtitle
-I used to write meeting notes by hand. Now I say "start call", and it's just, voila. Getting here took one lost call, a bug in my own fix, and two hours of silence that wasn't silence.
+I used to write meeting notes by hand. Now I say "start call", and it's just, voila.
 ::
 
 ## Notes by hand
@@ -71,8 +71,26 @@ The audio was fine. I took two minutes from the middle, ran whisper on just that
 
 So now the recorder cuts long calls into 10-minute chunks, so one quiet stretch can't take the whole call down with it. I also moved to a bigger whisper model, `large-v3-turbo`, which handles our accents way better. Parts that came out garbled before now read properly. Running three chunks at once made my fan go off. Sweats 😅. So now it does one chunk at a time.
 
-Then I noticed the echo. When I take calls on speakers, my mic hears everyone too, so their voices get recorded twice, a little apart. For now, my mic gets turned down whenever the other side is talking. The proper fix is real echo cancellation, using the exact audio my speakers played to clean up my mic track. That's next. Stay tuned 👀
+Then I noticed the echo. When I take calls on speakers, my mic hears everyone too, so their voices get recorded twice, a little apart. My first fix just turned my mic down whenever the other side was talking. It worked, kind of. But whenever we talked over each other, my own words went quiet too.
+
+So I went for real echo cancellation: take the exact audio my speakers played, work out how it shows up in my mic, and subtract it. I tried ffmpeg's built-in filter first. Different settings, a few rounds. Nothing changed. Hmm.
+
+Turns out my Mac saves what the speakers play a little later than what the mic hears, about a fifth of a second. So in my recordings, the echo showed up before the sound that caused it. The filter was looking for it in the wrong direction. Puzzled...
+
+Once I lined the two tracks up, a small Python script does the cleanup. The echo is basically gone, and my own voice comes through the same as before. Phew.
+
+## Forgetting to press start
+
+The next morning, I joined a call and forgot to start recording. Some minutes in, someone mentioned my name, and I had no notes of anything before it. Yikes 😬
+
+The recorder was fine. I just never started it. So this time the fix wasn't the recording. It was remembering.
+
+Now it watches my calendar. When a meeting is about to start, I get a chime and a pop-up asking if I want to record, and the note gets the meeting's name. For calls that aren't on my calendar, like a quick huddle, it notices when my mic turns on and asks the same thing.
+
+There's also a button in my Dock now. If nothing is recording, one click starts it. If something is, it tells me how long it's been going and lets me stop it.
+
+Even that took a minute. The first time I clicked Record, macOS blocked it, because the button needed its own permission to record audio. One more Allow button 🙃
 
 ## Voila
 
-Over time, I've come to enjoy these fixes, because the recorder has become part of my workflow. All I need to do is say "start call", the call starts, and it's just, voila.
+Over time, I've come to enjoy these fixes, because the recorder has become part of my workflow. All I need to do is say "start call", or click Record when it asks, and it's just, voila.
