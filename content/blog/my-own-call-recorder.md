@@ -2,7 +2,6 @@
 title: Start call, voila
 description: "I grew up writing down every word a speaker said. Then work got busier, and I built a local call recorder with a Swift script, whisper.cpp and Claude. This is how it went, and every way it broke."
 date: 2026-12-20
-draft: true
 ---
 
 ::subtitle
@@ -25,9 +24,9 @@ Then my friend Marvel showed us his setup. He has a Raspberry Pi that runs his c
 
 Is this what you call being tempted by an angel? 😇
 
-I didn't have that kind of compute lying around, so I thought, okay, let's see how I could actually do mine. Build mine, a few bits of Claude, and here we go. Marvel's take was "Opus can build this in 2hrs, it shouldn't gaslight you" 😂
+I didn't have that kind of compute lying around, so I thought, okay, let's see how I could actually do mine. Build mine, a few bits of Claude, and here we go.
 
-The first version recorded the whole call, voice and everything, and gave me a transcript. I was like, "Wow, it actually did it." It didn't feel like a lot of work, and that was cool. Too easy, honestly. Is this what they call computer use? 🤔 Nope. Marvel had to explain that computer use is when the agent controls your apps directly. Oops.
+The first version recorded the whole call, voice and everything, and gave me a transcript. I was like, "Wow, it actually did it." It didn't feel like a lot of work, and that was cool. Too easy, honestly. Is this what they call computer use? (Kidding.)
 
 ## How it works
 
@@ -39,7 +38,9 @@ It doesn't actually know who anyone is. It only knows which lines came from my m
 
 FWIW, it works on any call app, because it doesn't care where the sound comes from.
 
-Quick disclaimer: where it's necessary, I ask for permission before recording a call 🙏
+::callout{type="important" title="Quick disclaimer"}
+Where it's necessary, I ask for permission before recording a call 🙏
+::
 
 ## The Sage call
 
