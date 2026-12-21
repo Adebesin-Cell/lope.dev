@@ -60,6 +60,8 @@ function componentToHtml(tag: string, props: Record<string, unknown> | undefined
     return `<blockquote><p><strong>${title}</strong></p>${body}</blockquote>`
   }
 
+  if (tag === 'tweet') return `<blockquote>${body}</blockquote>`
+
   if (tag === 'clip') {
     const src = attr(props, 'src')
     const poster = attr(props, 'poster')
