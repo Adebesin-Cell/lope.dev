@@ -5,7 +5,7 @@ import { css } from 'styled-system/css'
 defineProps<{ conversation?: 'none' }>()
 
 const colorMode = useColorMode()
-const wrap = css({ display: 'flex', justifyContent: 'center', my: '8' })
+const wrap = css({ display: 'flex', justifyContent: 'flex-start', my: '8', '& iframe': { colorScheme: 'normal' } })
 
 useHead({ script: [{ src: 'https://platform.twitter.com/widgets.js', async: true, key: 'twitter-widgets' }] })
 
