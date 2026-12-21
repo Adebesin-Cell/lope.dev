@@ -26,9 +26,7 @@ Then my friend :mention{handle="MarvelNwachukwu" name="Marvel"} showed us his se
 [Marvel on his self-hosted Pi](https://twitter.com/marvel_codes/status/2126786798710083703)
 ::
 
-::tweet{conversation="none"}
-[Marvel on backing up his Pi to GitHub](https://twitter.com/marvel_codes/status/2126913928324121011)
-::
+He also shared how the Pi backs itself up to GitHub, [here](https://x.com/marvel_codes/status/2126913928324121011).
 
 Is this what you call being tempted by an angel? 😇
 
