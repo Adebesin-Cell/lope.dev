@@ -22,8 +22,12 @@ Tbf, I never really explored other ways. Slack and Discord calls can't be record
 
 Then my friend :mention{handle="MarvelNwachukwu" name="Marvel"} showed us his setup. He has a Raspberry Pi that runs his cron jobs and a couple of things we use in our workspace, and he'd just added a new service to it: it recorded every call on his computer, across every app, and gave him a summary. TL;DR, key points, decisions, action items, the audio right under it. Very, very nice setup.
 
-::tweet{conversation="none"}
-[Marvel on his self-hosted Pi](https://twitter.com/marvel_codes/status/2126786798710083703)
+::tweet{url="https://x.com/marvel_codes/status/2126786798710083703" name="Marvellous" handle="marvel_codes" avatar="/images/blog/my-own-call-recorder/marvel-avatar.webp" date="10:14 PM · Nov 28, 2026" verified}
+This weekend, did some studying on improvements I could make to my self hosted server.
+
+Improved robustness and cut down on resources usage across various services like my polymarket and hyperliquid trading bots and my job post ingester ( I think I should build a job board since everyone is building one these days lmao)
+
+Monitored improvements made to [@oyajam_app](https://x.com/oyajam_app) services and this one really gives me joy. Getting about 500-700 weekly traffic organically and about 300 plays (the service has mostly been on autopilot since October)
 ::
 
 He also shared how the Pi backs itself up to GitHub, [here](https://x.com/marvel_codes/status/2126913928324121011).
