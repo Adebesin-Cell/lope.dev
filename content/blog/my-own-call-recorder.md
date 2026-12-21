@@ -20,7 +20,7 @@ Tbf, I never really explored other ways. Slack and Discord calls can't be record
 
 ## My friend and his Pi
 
-Then my friend Marvel showed us his setup. He has a Raspberry Pi that runs his cron jobs and a couple of things we use in our workspace, and he'd just added a new service to it: it recorded every call on his computer, across every app, and gave him a summary. TL;DR, key points, decisions, action items, the audio right under it. Very, very nice setup.
+Then my friend :mention{handle="MarvelNwachukwu" name="Marvel"} showed us his setup. He has a Raspberry Pi that runs his cron jobs and a couple of things we use in our workspace, and he'd just added a new service to it: it recorded every call on his computer, across every app, and gave him a summary. TL;DR, key points, decisions, action items, the audio right under it. Very, very nice setup.
 
 Is this what you call being tempted by an angel? 😇
 
