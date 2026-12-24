@@ -31,7 +31,13 @@ watch(
   () => nextTick(collect),
 )
 
-const root = css({ position: 'fixed', insetStart: '5', top: '24', zIndex: '40', display: { base: 'none', lg: 'block' } })
+const root = css({
+  position: 'fixed',
+  insetStart: '5',
+  top: '24',
+  zIndex: '40',
+  display: { base: 'none', lg: 'block' },
+})
 const trigger = css({ display: 'grid', placeItems: 'center', w: '9', h: '9', color: 'ink.muted' })
 const triggerIcon = css({ fontSize: 'lg' })
 const panel = css({
