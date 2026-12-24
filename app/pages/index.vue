@@ -197,39 +197,24 @@ const roleRows = [
 
     <ark.p>
       Right now that's
-      <Chip
-        href="https://www.bethelflow.com/"
-        label="BethelFlow"
-        logo="/brands/bethelflow.svg"
-      />, which takes the manual work out of running a church so churches can spend their time on their people. For fun,
-      I tinker with open-source tools in my
-      <Chip
-        href="https://studio.adebesin.com"
-        label="Montcha"
-        logo="/brands/montcha.png"
-      />
+      <Chip href="https://www.bethelflow.com/" label="BethelFlow" logo="/brands/bethelflow.svg" />, which takes the
+      manual work out of running a church so churches can spend their time on their people. For fun, I tinker with
+      open-source tools in my
+      <Chip href="https://studio.adebesin.com" label="Montcha" logo="/brands/montcha.png" />
       studio and keep experiments in
       <Chip to="/play" label="play" icon="i-lucide-gamepad-2" />.
     </ark.p>
 
     <ark.p>
       I write a
-      <Chip
-        to="/blog/build-once-at-build-time"
-        label="series"
-        icon="i-lucide-newspaper"
-      />
+      <Chip to="/blog/build-once-at-build-time" label="series" icon="i-lucide-newspaper" />
       on how Panda CSS works inside, and gave my first talk at
       <Chip
         href="https://sailsconf.com/2026/talks/17347112-5f4c-4086-bd0d-013eb2d2ff77"
         label="SailsConf"
         icon="i-lucide-mic"
       />. I volunteer with
-      <Chip
-        href="https://4herfrika.org"
-        label="4Herfrika"
-        logo="/brands/4herfrika.png"
-      />
+      <Chip href="https://4herfrika.org" label="4Herfrika" logo="/brands/4herfrika.png" />
       because I believe in empowering women. Away from the keyboard: basketball, the gym, cooking and church.
     </ark.p>
 
