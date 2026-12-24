@@ -47,6 +47,11 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   components: [{ path: '~/components/content', global: true }, '~/components'],
   compatibilityDate: '2024-04-03',
+  experimental: {
+    defaults: {
+      nuxtLink: { prefetchOn: { visibility: false, interaction: true } },
+    },
+  },
   css: ['~/assets/css/panda.css', '~/assets/css/main.css'],
   alias: { 'styled-system': fileURLToPath(new URL('./styled-system', import.meta.url)) },
   colorMode: {
