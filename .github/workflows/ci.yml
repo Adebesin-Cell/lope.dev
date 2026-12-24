@@ -50,3 +50,5 @@ jobs:
       - run: bun run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build finished
+        run: test -f .output/server/index.mjs

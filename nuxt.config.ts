@@ -114,6 +114,27 @@ export default defineNuxtConfig({
     },
   },
   vite: {
+    $client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [
+                { name: 'app', tags: ['$initial'], priority: 3 },
+                {
+                  name: 'shared',
+                  minShareCount: 2,
+                  entriesAware: true,
+                  entriesAwareMergeThreshold: 60_000,
+                  priority: 2,
+                },
+                { name: 'content', test: /app[\\/]components[\\/]content[\\/]/, priority: 1 },
+              ],
+            },
+          },
+        },
+      },
+    },
     plugins: [pandacss({ cwd: fileURLToPath(new URL('.', import.meta.url)), transform: true })],
     optimizeDeps: {
       include: ['@ark-ui/vue/factory', '@vue/devtools-core', '@vue/devtools-kit', 'posthog-js'],
@@ -141,7 +162,7 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       routes: ['/', '/projects', '/talks', '/giving-talks', '/blog', '/notes', '/feed.xml'],
-      ignore: ['/releases'],
+      ignore: ['/releases', '/_ipx'],
     },
   },
   routeRules: {
