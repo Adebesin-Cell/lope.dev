@@ -30,6 +30,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       capture_pageview: false,
       capture_pageleave: true,
       disable_surveys: true,
+      capture_performance: { web_vitals: false },
       loaded: (ph) => {
         if (import.meta.dev) ph.debug()
 
