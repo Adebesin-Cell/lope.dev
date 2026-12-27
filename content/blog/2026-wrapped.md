@@ -58,11 +58,13 @@ We shipped way more than I can fit here, though. Every project in the Chakravers
 
 ## Day job
 
-I work at [IQ Industries](https://iqindustries.com), the team behind [IQ.wiki](https://iq.wiki) and [IQ AI](https://iqai.com).
+This was my fourth year at [IQ Industries](https://iqindustries.com) 😅, the team behind [IQ.wiki](https://iq.wiki) and [IQ AI](https://iqai.com). I'll probably write a post next year when I hit five.
 
 I started the year on [ADK-TS](https://adk.iqai.com), our open source framework for building AI agents in TypeScript. I worked on the trace view, so you can see what an agent did at each step, along with some plugins and the docs for them. In August, [Mabel](https://feyidesigns.com/) and I rebuilt the IQ AI website, in English, Korean and Chinese. She designed it and I built it.
 
 Most of my year went into something we haven't launched yet, though 🙃 It's called [TuPredices](https://www.tupredices.com/), a prediction market for football, politics and music in Peru. I can't say much about it yet, but the waitlist is open.
+
+This year I worked closely with [Srujan](https://srujangurram.me), [Marvel](https://www.marvellousnwachukwu.com/), [Aliu](https://x.com/_Aliu_Salaudeen) and Mabel, and I got to know them a lot better. They're really, really amazing. Honestly, everyone I've worked with at IQ has been, the people who've moved on and the ones still here, even our CTO 😄
 
 ## BethelFlow
 
