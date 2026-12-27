@@ -104,7 +104,7 @@ I also wrote 11 posts on the ecosystem blogs:
 
 ## Talks and events
 
-I gave [two talks](/talks) this year. One at SailsConf on rebuilding Panda's engine, and a brand new one on Ark UI as a behaviour layer for VueVerse, a Vue community in India. Both were remote.
+I gave [two talks](/talks) this year. One at SailsConf on rebuilding Panda's engine, and a brand new one on Ark UI as a behaviour layer for [VueVerse](https://vueverse.in), a Vue community in India. Both were remote.
 
 Thank you to [K.O.O](https://x.com/Dominus_Kelvin) for giving me the stage at SailsConf, to Revanth and VueVerse for having me, and to [Eman Fatima](https://www.linkedin.com/in/eman-fatima-b27609407/), a fellow VueVerse speaker, for her honest feedback on my talk. VueVerse even sent me a certificate 😄
 
