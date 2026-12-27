@@ -119,6 +119,8 @@ I'm in the top 0.5% of Tate McRae fans, which I'm not even going to defend haha.
 
 Fun fact: my top genre was Afrobeats, but not one of my top 5 artists makes Afrobeats. I don't know how either. Spotify also thinks my listening age is 22 (maybe I am 22 😛), and that my favourite place to listen is "a luxe shower with good acoustics". It isn't wrong.
 
+I now keep track of what I listen to on my [media page](/media?type=song). It comes straight from my Spotify.
+
 ## Books
 
 This one is kind of funny. When I first drafted this, I was one book short of my goal of three. Then I finished Thirteen by Steve Cavanagh, so the goal is done.
@@ -129,9 +131,11 @@ Thirteen was mind-blowing. Kane was fascinating, and Eddie was really, really go
 
 My longest reading streak was 10 days.
 
+I keep track of my books there too, on the [books tab](/media?type=book).
+
 ## Gym
 
-School took most of my time this year, so I barely trained, and I lost the gains I'd built in 2025. This month I started again: push-ups, legs and abs at home first, and I've been back in the gym since 23 December 😄
+School took most of my time this year, so I barely trained, and I lost the gains I'd built in 2025. This month I started again: push-ups, legs and abs at home first, and I've been back in the gym since 23 December 😄 I write down every session now, the weights, sets and reps, so each week I know what to beat.
 
 I used to curl about 12 kg, and I hope to get to 20 kg by the end of 2027 😛
 
