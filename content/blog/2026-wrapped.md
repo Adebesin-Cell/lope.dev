@@ -60,7 +60,9 @@ We shipped way more than I can fit here, though. Every project in the Chakravers
 
 [npmx](https://npmx.dev) gave me a lot of confidence with open source this year.
 
-When I first joined, I was very overwhelmed. There were so many good people in the room, and I kept asking myself how I'd ever contribute there. So I did the little I could: a bug fix here, a question there, a conversation on Discord. Then, as it would have it, I got to build a couple of pages.
+When I first joined, I was very overwhelmed. There were so many good people in the room that my ideas felt shallow next to theirs, and I felt very out of place. I kept asking myself how I'd ever contribute there.
+
+So I did the little I could. If you look back at my first PRs, they're very small fixes: a bug here, a question there, a conversation on Discord. I didn't have much confidence in what I was doing. But the more time I spent with everyone, the more confident I got in the things I work on. Then, as it would have it, I got to build a couple of pages.
 
 I built the [brand page](https://npmx.dev/brand), with logo downloads and a logo you can recolour, and the [noodles archive](https://npmx.dev/noodles), a little museum for every npmx logo we've shipped, where each one gets its own page with its story and credits. Along the way I added a download button to package pages and social preview images for compare pages, and made big org pages like `@types` load without hanging.
 
