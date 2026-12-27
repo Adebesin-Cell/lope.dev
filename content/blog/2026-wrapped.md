@@ -46,11 +46,11 @@ None of this is mine alone. It's what we shipped as a team across the Chakravers
 
 Panda CSS 2.0 came out with a new engine written in Rust, a smaller install and a faster build. It's on 2.8 now, and I told the whole story in [Panda internals](/blog/series/panda-internals).
 
-Ark UI v6 is the one I spent most of my year on. I picked it up after Chris started it, and it's been a good ride. Most of the work has been deciding the API structure, and making the workflow easier for both agentic systems and the humans using it.
+[Ark UI v6](https://github.com/chakra-ui/ark/discussions/3997#discussioncomment-20802831) is the one I spent most of my year on. I picked it up after Chris started it, and it's been a good ride. Most of the work has been deciding the API structure, and making the workflow easier for both agentic systems and the humans using it.
 
-v6 isn't stable yet as I write this, and I hope it is about a month after this post.
+We shipped the first v6 pre-release today 🎉 It isn't stable yet, and I hope it is about a month after this post.
 
-Zag v2 brought one data attribute per part, new machines and typed props. It's going through some restructuring, but most of the work is done. What's left is testing and fixing bugs, so you can expect it to be stable very soon.
+[Zag v2](https://github.com/chakra-ui/zag/discussions/3430) brought one data attribute per part, new machines and typed props. It's going through some restructuring, but most of the work is done. What's left is testing and fixing bugs, so you can expect it to be stable very soon.
 
 Across all four, we did 90 stable releases, and the main packages passed 200 million downloads this year. I'm sure that number will be bigger by the time this post is out.
 
@@ -60,7 +60,7 @@ We shipped way more than I can fit here, though. Every project in the Chakravers
 
 I work at [IQ Industries](https://iqindustries.com), the team behind [IQ.wiki](https://iq.wiki) and [IQ AI](https://iqai.com).
 
-I started the year on [ADK-TS](https://adk.iqai.com), our open source framework for building AI agents in TypeScript. I worked on the trace view, so you can see what an agent did at each step, along with some plugins and the docs for them. In August, Mabel and I rebuilt the IQ AI website, in English, Korean and Chinese. She designed it and I built it.
+I started the year on [ADK-TS](https://adk.iqai.com), our open source framework for building AI agents in TypeScript. I worked on the trace view, so you can see what an agent did at each step, along with some plugins and the docs for them. In August, [Mabel](https://feyidesigns.com/) and I rebuilt the IQ AI website, in English, Korean and Chinese. She designed it and I built it.
 
 Most of my year went into something we haven't launched yet, though 🙃 It's called [TuPredices](https://www.tupredices.com/), a prediction market for football, politics and music in Peru. I can't say much about it yet, but the waitlist is open.
 
