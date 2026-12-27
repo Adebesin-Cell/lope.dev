@@ -62,11 +62,12 @@ We shipped way more than I can fit here, though. Every project in the Chakravers
 
 When I first joined, I was very overwhelmed. There were so many good people in the room, and I kept asking myself how I'd ever contribute there. So I did the little I could: a bug fix here, a question there, a conversation on Discord. Then, as it would have it, I got to build a couple of pages.
 
-I built the [brand page](https://npmx.dev/brand), with logo downloads and a logo you can recolour, and the [noodles archive](https://npmx.dev/noodles), a little museum for every npmx logo we've shipped. Along the way I added a download button to package pages and social preview images for compare pages, and made big org pages like `@types` load without hanging.
+I built the [brand page](https://npmx.dev/brand), with logo downloads and a logo you can recolour, and the [noodles archive](https://npmx.dev/noodles), a little museum for every npmx logo we've shipped, where each one gets its own page with its story and credits. Along the way I added a download button to package pages and social preview images for compare pages, and made big org pages like `@types` load without hanging.
 
 ::photos
-![The npmx noodles archive page: a dark page titled noodles over a moon, with a grid of past npmx logo variations underneath.](/images/blog/2026-wrapped/npmx-noodles.jpg)
-![The social preview image for an npmx compare page, listing react, preact, vue, svelte, solid-js and angular with their weekly downloads as bars.](/images/blog/2026-wrapped/npmx-compare.jpg)
+![The npmx brand page in dark mode: the npmx wordmark on dark and light backgrounds, each with SVG and PNG download buttons.](/images/blog/2026-wrapped/npmx-brand.jpg)
+![The npmx noodles archive in dark mode: the word noodles in a circle over the moon, with the latest noodle logos in cards below.](/images/blog/2026-wrapped/npmx-noodles.jpg)
+![The Artemis II noodle's own page on npmx: the moon-themed npmx logo, its active dates, the PR it shipped in, and credits to Alex Savelyeva and Alfon.](/images/blog/2026-wrapped/npmx-noodle-artemis.jpg)
 ::
 
 Some things didn't make it in this year, like the events page and the ecosystem CI work. I hope they get some attention next year.
