@@ -44,7 +44,7 @@ The part I'm proudest of is the part nobody really sees: release notes, migratio
 
 None of this is mine alone. It's what we shipped as a team across the Chakraverse, and I'm happy I got to be part of it.
 
-Panda CSS 2.0 came out with a new engine written in Rust, a smaller install and a faster build. It's on 2.8 now, and I told the whole story in [Panda internals](/blog/series/panda-internals).
+Panda CSS 2.0 came out with a new engine written in Rust, a smaller install and a faster build. It's on 2.8 now, and I told the whole story in [Panda internals](/blog/series/panda-internals). The year as a whole is in Panda's [2026 year in review](https://panda-css.com/blog/2026-year-in-review).
 
 [Ark UI v6](https://github.com/chakra-ui/ark/discussions/3997#discussioncomment-20802831) is the one I spent most of my year on. I picked it up after Chris started it, and it's been a good ride. Most of the work has been deciding the API structure, and making the workflow easier for both agentic systems and the humans using it.
 
@@ -88,7 +88,7 @@ It also made me consistent. I always had plans to write, but not always a topic,
 
 Most of all, the Panda CSS and Chakra UI communities kept me going. Seeing people actually use Panda, talk about it and reply to these posts is what keeps me writing ❤️ I'm really grateful for all of you, and I'll keep writing.
 
-I also wrote 10 posts on the ecosystem blogs:
+I also wrote 11 posts on the ecosystem blogs:
 
 - [Zag v2](https://v2.zagjs.com/blog/zag-v2)
 - [One attribute per part](https://v2.zagjs.com/blog/one-attribute-per-part) in Zag
@@ -100,12 +100,13 @@ I also wrote 10 posts on the ecosystem blogs:
 - [Introducing DateInput](https://chakra-ui.com/blog/chakra-3.37-date-input)
 - [Introducing Command](https://chakra-ui.com/blog/chakra-3.38-command)
 - [Q2 & Q3 2026 Recap](https://chakra-ui.com/blog/q2-q3-2026-recap) for Chakra UI
+- [2026 year in review](https://panda-css.com/blog/2026-year-in-review) for Panda CSS
 
 ## Talks and events
 
 I gave [two talks](/talks) this year. One at SailsConf on rebuilding Panda's engine, and a brand new one on Ark UI as a behaviour layer for VueVerse, a Vue community in India. Both were remote.
 
-I also showed up in person more: OCX Africa ([day 1](/blog/ocx-africa-day-1) and [day 2](/blog/ocx-africa-day-2)), Stride, and Celebration Church International's Reboot Camp, which I didn't know I needed haha. It was really a blessing.
+I also showed up in person more: OCX Africa ([day 1](/blog/ocx-africa-day-1) and [day 2](/blog/ocx-africa-day-2)), 4HerFrika's Stride conference, and Celebration Church International's Reboot Camp, which I didn't know I needed haha. It was really a blessing.
 
 ## Giving back
 
