@@ -58,11 +58,13 @@ We shipped way more than I can fit here, though. Every project in the Chakravers
 
 ## Day job
 
-I work at [IQ Industries](https://iqindustries.com), the team behind [IQ.wiki](https://iq.wiki) and [IQ AI](https://iqai.com).
+This was my fourth year at [IQ Industries](https://iqindustries.com) 😅, the team behind [IQ.wiki](https://iq.wiki) and [IQ AI](https://iqai.com). I'll probably write a post next year when I hit five.
 
 I started the year on [ADK-TS](https://adk.iqai.com), our open source framework for building AI agents in TypeScript. I worked on the trace view, so you can see what an agent did at each step, along with some plugins and the docs for them. In August, [Mabel](https://feyidesigns.com/) and I rebuilt the IQ AI website, in English, Korean and Chinese. She designed it and I built it.
 
 Most of my year went into something we haven't launched yet, though 🙃 It's called [TuPredices](https://www.tupredices.com/), a prediction market for football, politics and music in Peru. I can't say much about it yet, but the waitlist is open.
+
+This year I worked closely with [Srujan](https://srujangurram.me), [Marvel](https://www.marvellousnwachukwu.com/), [Aliu](https://x.com/_Aliu_Salaudeen) and Mabel, and I got to know them a lot better. They're really, really amazing. Honestly, everyone I've worked with at IQ has been, the people who've moved on and the ones still here, even our CTO 😄
 
 ## BethelFlow
 
@@ -104,9 +106,9 @@ I also wrote 11 posts on the ecosystem blogs:
 
 ## Talks and events
 
-I gave [two talks](/talks) this year. One at SailsConf on rebuilding Panda's engine, and a brand new one on Ark UI as a behaviour layer for VueVerse, a Vue community in India. Both were remote.
+I gave [two talks](/talks) this year. One at SailsConf on rebuilding Panda's engine, and a brand new one on Ark UI as a behaviour layer for [VueVerse](https://vueverse.in), a Vue community in India. Both were remote.
 
-Thank you to [K.O.O](https://x.com/Dominus_Kelvin) for giving me the stage at SailsConf, to Revanth and VueVerse for having me, and to Eman Fatima, a fellow VueVerse speaker, for her honest feedback on my talk. VueVerse even sent me a certificate 😄
+Thank you to [K.O.O](https://x.com/Dominus_Kelvin) for giving me the stage at SailsConf, to Revanth and VueVerse for having me, and to [Eman Fatima](https://www.linkedin.com/in/eman-fatima-b27609407/), a fellow VueVerse speaker, for her honest feedback on my talk. VueVerse even sent me a certificate 😄
 
 ![My VueVerse certificate of speaker appreciation for VueVerse Global Connect 5, 17 December 2026, signed by Revanth Kumar Patha, founder of VueVerse.](/images/blog/2026-wrapped/vueverse-certificate.jpg)
 
