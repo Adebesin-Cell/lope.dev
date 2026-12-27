@@ -65,7 +65,7 @@ const footLink = css({ color: X_BLUE, textDecoration: 'none', _hover: { textDeco
 <template>
   <ark.figure :class="card">
     <ark.div :class="head">
-      <ark.img :src="props.avatar" :alt="`${props.name}'s avatar`" width="48" height="48" loading="lazy" :class="avatarImg" />
+      <ark.img data-no-zoom :src="props.avatar" :alt="`${props.name}'s avatar`" width="48" height="48" loading="lazy" :class="avatarImg" />
       <ark.div :class="who">
         <ark.span :class="nameRow">
           {{ props.name }}
