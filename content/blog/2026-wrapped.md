@@ -110,7 +110,7 @@ Thank you to [K.O.O](https://x.com/Dominus_Kelvin) for giving me the stage at Sa
 
 ![My VueVerse certificate of speaker appreciation for VueVerse Global Connect 5, 17 December 2026, signed by Revanth Kumar Patha, founder of VueVerse.](/images/blog/2026-wrapped/vueverse-certificate.jpg)
 
-I also showed up in person more: OCX Africa ([day 1](/blog/ocx-africa-day-1) and [day 2](/blog/ocx-africa-day-2)), 4HerFrika's Stride conference, and Celebration Church International's Reboot Camp, which I didn't know I needed haha. It was really a blessing.
+I also showed up in person more: OCX Africa ([day 1](/blog/ocx-africa-day-1) and [day 2](/blog/ocx-africa-day-2)), [4HerFrika's Stride conference](https://4herfrika.org/impact/two-steps-forward), and Celebration Church International's Reboot Camp, which I didn't know I needed haha. It was really a blessing.
 
 ## Giving back
 
