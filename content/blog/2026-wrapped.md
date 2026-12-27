@@ -2,8 +2,8 @@
 title: My 2026, wrapped
 description: "My year in review: finishing school, four open source projects, a church platform turning one, a lot of writing, and what the year taught me."
 seoTitle: "2026 wrapped: a year of open source, BethelFlow and writing"
-date: 2026-12-30
-draft: true
+date: 2026-12-27
+draft: false
 tag: Retrospective
 ---
 
@@ -28,7 +28,7 @@ I finished school this year. B.Eng in Computer Engineering at FUTA, with a 2:1. 
 ![Me in a pinstripe suit with the convocation hood over one shoulder, standing beside my gown and cap on a stand.](/images/blog/2026-wrapped/convocation-2.jpg)
 ::
 
-The full story deserves its own post. I'm still writing it, and I hope to finish it before the year ends, or at least in the first quarter of 2027.
+The full story deserves its own post. I'm still writing it, and I hope to finish it in the first quarter of 2027.
 
 ## Open source
 
@@ -44,7 +44,7 @@ The part I'm proudest of is the part nobody really sees: release notes, migratio
 
 None of this is mine alone. It's what we shipped as a team across the Chakraverse, and I'm happy I got to be part of it.
 
-Panda CSS 2.0 came out with a new engine written in Rust, a smaller install and a faster build. It's on 2.7 now, and I told the whole story in [Panda internals](/blog/series/panda-internals).
+Panda CSS 2.0 came out with a new engine written in Rust, a smaller install and a faster build. It's on 2.8 now, and I told the whole story in [Panda internals](/blog/series/panda-internals).
 
 Ark UI v6 is the one I spent most of my year on. I picked it up after Chris started it, and it's been a good ride. Most of the work has been deciding the API structure, and making the workflow easier for both agentic systems and the humans using it.
 
@@ -54,7 +54,15 @@ Zag v2 brought one data attribute per part, new machines and typed props. It's g
 
 Across all four, we did 90 stable releases, and the main packages passed 200 million downloads this year. I'm sure that number will be bigger by the time this post is out.
 
-We shipped way more than I can fit here, though. Every project in the Chakraverse is getting its own year in review, so I'll leave the details to those 😄 I'll update this post with links when they're out. <!-- TODO: link the reviews once they're out -->
+We shipped way more than I can fit here, though. Every project in the Chakraverse is getting its own year in review, so I'll leave the details to those 😄 [Panda's](https://panda-css.com/blog/2026-year-in-review) is out already, and I'll add the others here when they're out. <!-- TODO: link the other reviews once they're out -->
+
+## Day job
+
+I work at [IQ Industries](https://iqindustries.com), the team behind [IQ.wiki](https://iq.wiki) and [IQ AI](https://iqai.com).
+
+I started the year on [ADK-TS](https://adk.iqai.com), our open source framework for building AI agents in TypeScript. I worked on the trace view, so you can see what an agent did at each step, along with some plugins and the docs for them. In August, Mabel and I rebuilt the IQ AI website, in English, Korean and Chinese. She designed it and I built it.
+
+Most of my year went into something we haven't launched yet, though 🙃 It's called [TuPredices](https://www.tupredices.com/), a prediction market for football, politics and music in Peru. I can't say much about it yet, but the waitlist is open.
 
 ## BethelFlow
 
@@ -66,13 +74,15 @@ In November the whole team finally met in one room. I got the Midnight Rescue aw
 
 ## Writing
 
-I rebuilt this site in June, and I've written a lot since then. 25 posts, and 12 of them are parts of [Panda internals](/blog/series/panda-internals). Over 1,100 people visited from 79 countries, most from the US and then Nigeria.
+I rebuilt this site in June, and I've written a lot since then. 26 posts, and 12 of them are parts of [Panda internals](/blog/series/panda-internals). Almost 2,000 people from over 90 countries stopped by, most of them from the US and Europe.
 
 The most read post was [Running the Rust compiler in the browser](/blog/the-compiler-in-your-browser), and it's also the highlight of my year. It got featured in [Bytes](https://bytes.dev/archives/544), and [Rust Bytes](https://x.com/rustaceans_rs/status/2131518435616080087) shared it too. I didn't send it anywhere, so I still don't know how they even found it 😄
 
-One big surprise was opening PostHog and seeing thousands of hits in one hour, and I was like, what happened? Most of it turned out to be email link checkers, but close to 500 real people have read it since, which is way more than I expected.
+One big surprise was opening PostHog and seeing thousands of hits in one hour, and I was like, what happened? Over 700 people have spent time on it since, which is way more than I expected.
 
-My reason for starting the series was simple. I'd watched a lot of developers write about what they maintain, like :mention{handle="gaearon" name="Dan Abramov" href="https://overreacted.io"} on React, :mention{handle="antfu" name="Anthony Fu" href="https://antfu.me"} on the tools he builds and :mention{handle="danielroe" name="Daniel Roe" href="https://roe.dev"} and :mention{handle="HugoRCD" name="Hugo Richard" href="https://hugorcd.com"} on Nuxt. They write about what they build, show you how they think, and build a community around it along the way. I wanted the same for mine. I wanted to show people what Panda actually looks like on the inside, and clear up the misconceptions. That goes for humans and for agents, since there's a human behind every agent too. The code is open source, but reading code doesn't tell you why it was written that way. Someone still has to walk through it and explain the judgement calls, and I think that's also what gives agents good reasons to trust it. The docs cover a lot, but not everything belongs in docs.
+My reason for starting the series was simple. I'd watched a lot of developers write about what they maintain, like :mention{handle="gaearon" name="Dan Abramov" href="https://overreacted.io"} on React, :mention{handle="antfu" name="Anthony Fu" href="https://antfu.me"} on the tools he builds and :mention{handle="danielroe" name="Daniel Roe" href="https://roe.dev"} and :mention{handle="HugoRCD" name="Hugo Richard" href="https://hugorcd.com"} on Nuxt. They write about what they build, show you how they think, and build a community around it along the way.
+
+I wanted the same for mine. I wanted to show people what Panda actually looks like on the inside, and clear up the misconceptions. That goes for humans and for agents, since there's a human behind every agent too. The code is open source, but reading code doesn't tell you why it was written that way. Someone still has to walk through it and explain the judgement calls, and I think that's also what gives agents good reasons to trust it. The docs cover a lot, but not everything belongs in docs.
 
 It also made me consistent. I always had plans to write, but not always a topic, and what better topic than [the thing I maintain](/blog/practice-what-you-maintain)?
 
@@ -121,7 +131,7 @@ My longest reading streak was 10 days.
 
 ## Gym
 
-School took most of my time this year, so I barely trained, and I lost the gains I'd built in 2025. This month I started again, at home for now: push-ups, legs and abs, just to get back on my feet before I go back to the gym later in December. I'm at 3 rounds of push-ups and going for 4.
+School took most of my time this year, so I barely trained, and I lost the gains I'd built in 2025. This month I started again: push-ups, legs and abs at home first, and I've been back in the gym since 23 December 😄
 
 I used to curl about 12 kg, and I hope to get to 20 kg by the end of 2027 😛
 
