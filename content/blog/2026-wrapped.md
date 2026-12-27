@@ -56,6 +56,21 @@ Across all four, we did 90 stable releases, and the main packages passed 200 mil
 
 We shipped way more than I can fit here, though. Every project in the Chakraverse is getting its own year in review, so I'll leave the details to those 😄 [Panda's](https://panda-css.com/blog/2026-year-in-review) is out already, and I'll add the others here when they're out. <!-- TODO: link the other reviews once they're out -->
 
+## npmx
+
+[npmx](https://npmx.dev) gave me a lot of confidence with open source this year.
+
+When I first joined, I was very overwhelmed. There were so many good people in the room, and I kept asking myself how I'd ever contribute there. So I did the little I could: a bug fix here, a question there, a conversation on Discord. Then, as it would have it, I got to build a couple of pages.
+
+I built the [brand page](https://npmx.dev/brand), with logo downloads and a logo you can recolour, and the [noodles archive](https://npmx.dev/noodles), a little museum for every npmx logo we've shipped. Along the way I added a download button to package pages and social preview images for compare pages, and made big org pages like `@types` load without hanging.
+
+::photos
+![The npmx noodles archive page: a dark page titled noodles over a moon, with a grid of past npmx logo variations underneath.](/images/blog/2026-wrapped/npmx-noodles.jpg)
+![The social preview image for an npmx compare page, listing react, preact, vue, svelte, solid-js and angular with their weekly downloads as bars.](/images/blog/2026-wrapped/npmx-compare.jpg)
+::
+
+Some things didn't make it in this year, like the events page and the ecosystem CI work. I hope they get some attention next year.
+
 ## Day job
 
 This was my fourth year at [IQ Industries](https://iqindustries.com) 😅, the team behind [IQ.wiki](https://iq.wiki) and [IQ AI](https://iqai.com). I'll probably write a post next year when I hit five.
