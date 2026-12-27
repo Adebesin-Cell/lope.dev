@@ -64,7 +64,7 @@ I started the year on [ADK-TS](https://adk.iqai.com), our open source framework 
 
 Most of my year went into something we haven't launched yet, though 🙃 It's called [TuPredices](https://www.tupredices.com/), a prediction market for football, politics and music in Peru. I can't say much about it yet, but the waitlist is open.
 
-This year I worked closely with [Srujan](https://srujangurram.me), [Marvel](https://www.marvellousnwachukwu.com/), [Aliu](https://x.com/_Aliu_Salaudeen) and Mabel, and I got to know them a lot better. They're really, really amazing. Honestly, everyone I've worked with at IQ has been, the people who've moved on and the ones still here, even our CTO, :mention{handle="kesar" name="César"} 😄
+This year I worked closely with [Srujan](https://srujangurram.me), [Marvel](https://www.marvellousnwachukwu.com/), [Aliu](https://x.com/_Aliu_Salaudeen) and Mabel, and I got to know them a lot better. They're really, really amazing. Honestly, everyone I've worked with at IQ has been, the people who've moved on and the ones still here, and that includes our CTO, :mention{handle="kesar" name="César"} 😄
 
 ## BethelFlow
 
