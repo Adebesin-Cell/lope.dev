@@ -45,6 +45,7 @@ useSeoMeta({
   ogDescription: () => post.value?.description ?? '',
   ogUrl: () => postUrl.value,
   articlePublishedTime: () => post.value?.date ?? '',
+  articleModifiedTime: () => post.value?.updated,
   articleAuthor: ['Adebesin Tolulope'],
   twitterCard: 'summary_large_image',
   twitterTitle: () => post.value?.title ?? '',
@@ -207,6 +208,9 @@ const discuss = css({ color: 'ink', textDecoration: 'underline', _hover: { color
           {{ fmt(post.date) }}
           <ark.span v-if="post.duration"> · {{ post.duration }}</ark.span>
           <ark.span v-else-if="readingTime"> · {{ readingTime }}</ark.span>
+          <ark.span v-if="post.updated" :class="faint">
+            · Updated <time :datetime="post.updated">{{ fmt(post.updated) }}</time>
+          </ark.span>
           <template v-if="post.place">
             <ark.span :class="faint"> · at </ark.span>
             <ark.a v-if="post.placeLink" :href="post.placeLink" target="_blank" rel="noopener" :class="metaLink">

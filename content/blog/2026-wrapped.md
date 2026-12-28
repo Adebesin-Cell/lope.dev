@@ -3,6 +3,7 @@ title: My 2026, wrapped
 description: "My year in review: finishing school, four open source projects, a church platform turning one, a lot of writing, and what the year taught me."
 seoTitle: "2026 wrapped: a year of open source, BethelFlow and writing"
 date: 2026-12-27
+updated: 2026-12-28
 draft: false
 tag: Retrospective
 ---
@@ -45,7 +46,7 @@ The part I'm proudest of is the part nobody really sees: release notes, migratio
 I also got to show up in a few places outside the Chakraverse this year:
 
 - I opened a PR to make [Ark UI a base for shadcn/ui](https://github.com/shadcn-ui/ui/pull/10121). It's still open, but seeing almost 250 reactions on it was wild 😅
-- I became a maintainer on [archiver](https://github.com/node-archiver/archiver) with Roman, who is bringing it back to life. I helped with the README, the migration guide and a few fixes, though I haven't been as active as I'd like. Next year, hopefully.
+- I became a maintainer on [archiver](https://github.com/node-archiver/archiver) with :mention{handle="gameroman" name="Roman"}, who is bringing it back to life. I helped with the README, the migration guide and a few fixes, though I haven't been as active as I'd like. Next year, hopefully.
 - I've been building a [playground for next-intl](https://github.com/amannn/next-intl/pull/2084), a place to try translations, formatters and the Intl APIs right in the browser. It's not merged yet, but it's one I'm really excited about.
 - I added a Chakra UI and Ark UI playground and integration docs to [RedwoodSDK](https://github.com/redwoodjs/sdk), and LLM-friendly docs actions to [next-safe-action](https://github.com/next-safe-action/next-safe-action).
 
