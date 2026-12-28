@@ -15,8 +15,16 @@ const open = ref(false)
 const panel = useTemplateRef('panel')
 const focusPanel = () => panel.value?.$el as HTMLElement
 
+const route = useRoute()
+
 onMounted(() => {
-  if (window.location.hash.startsWith('#step-')) open.value = true
+  watch(
+    () => route.hash,
+    (hash) => {
+      if (hash.startsWith('#step-')) open.value = true
+    },
+    { immediate: true },
+  )
 })
 </script>
 
