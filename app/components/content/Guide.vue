@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ark } from '@ark-ui/vue/factory'
+import { Dialog } from '@ark-ui/vue/dialog'
 
 const props = defineProps<{
   title: string
@@ -12,86 +12,53 @@ const meta = computed(() => [props.time, props.team].filter(Boolean).join(' · '
 const label = computed(() => props.cta ?? 'Open the build guide')
 
 const open = ref(false)
-const trigger = ref<HTMLButtonElement>()
-const panel = ref<HTMLElement>()
-const headingId = useId()
+const panel = useTemplateRef('panel')
+const focusPanel = () => panel.value?.$el as HTMLElement
 
-function lockPage(locked: boolean) {
-  if (!import.meta.client)
-    return
-  document.body.style.overflow = locked ? 'hidden' : ''
-  const root = document.getElementById('__nuxt')
-  if (root)
-    root.inert = locked
-}
-
-async function show() {
-  open.value = true
-  lockPage(true)
-  await nextTick()
-  panel.value?.focus()
-}
-
-function hide() {
-  open.value = false
-  lockPage(false)
-  trigger.value?.focus()
-}
-
-onKeyStroke('Escape', (e) => {
-  if (!open.value)
-    return
-  hide()
-  e.preventDefault()
-})
+const route = useRoute()
 
 onMounted(() => {
-  if (window.location.hash.startsWith('#step-'))
-    show()
+  watch(
+    () => route.hash,
+    (hash) => {
+      if (hash.startsWith('#step-')) open.value = true
+    },
+    { immediate: true },
+  )
 })
-
-onBeforeUnmount(() => lockPage(false))
 </script>
 
 <template>
   <section class="guide">
-    <button ref="trigger" type="button" class="guide-trigger" @click="show()">
-      <span class="guide-trigger-text">
-        <span class="guide-trigger-label">{{ label }}</span>
-        <span v-if="meta" class="guide-trigger-meta">{{ meta }}</span>
-      </span>
-      <span class="guide-trigger-icon" aria-hidden="true">→</span>
-    </button>
+    <Dialog.Root v-model:open="open" :initial-focus-el="focusPanel">
+      <Dialog.Trigger class="guide-trigger">
+        <span class="guide-trigger-text">
+          <span class="guide-trigger-label">{{ label }}</span>
+          <span v-if="meta" class="guide-trigger-meta">{{ meta }}</span>
+        </span>
+        <span class="guide-trigger-icon" aria-hidden="true">→</span>
+      </Dialog.Trigger>
 
-    <Teleport to="body">
-      <ark.div
-        v-show="open"
-        class="guide-dialog"
-        @click.self="hide()"
-      >
-        <div
-          ref="panel"
-          role="dialog"
-          aria-modal="true"
-          :aria-labelledby="headingId"
-          tabindex="-1"
-          class="guide-panel"
-        >
-          <header class="guide-head">
-            <div>
-              <h3 :id="headingId" class="guide-title">{{ props.title }}</h3>
-              <p v-if="meta" class="guide-meta">{{ meta }}</p>
-            </div>
-            <button type="button" class="guide-close" aria-label="Close the build guide" @click="hide()">
-              ✕
-            </button>
-          </header>
-          <ol class="guide-steps">
-            <slot />
-          </ol>
-        </div>
-      </ark.div>
-    </Teleport>
+      <Teleport to="body">
+        <Dialog.Backdrop class="guide-backdrop" />
+        <Dialog.Positioner class="guide-dialog">
+          <Dialog.Content ref="panel" class="guide-panel">
+            <header class="guide-head">
+              <div>
+                <Dialog.Title as-child>
+                  <h3 class="guide-title">{{ props.title }}</h3>
+                </Dialog.Title>
+                <p v-if="meta" class="guide-meta">{{ meta }}</p>
+              </div>
+              <Dialog.CloseTrigger class="guide-close" aria-label="Close the build guide">✕</Dialog.CloseTrigger>
+            </header>
+            <ol class="guide-steps">
+              <slot />
+            </ol>
+          </Dialog.Content>
+        </Dialog.Positioner>
+      </Teleport>
+    </Dialog.Root>
   </section>
 </template>
 
@@ -137,6 +104,13 @@ onBeforeUnmount(() => lockPage(false))
 .guide-trigger:hover .guide-trigger-icon {
   color: var(--colors-ink);
 }
+.guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(6px);
+}
 .guide-dialog {
   position: fixed;
   inset: 0;
@@ -145,8 +119,6 @@ onBeforeUnmount(() => lockPage(false))
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: rgb(0 0 0 / 0.7);
-  backdrop-filter: blur(6px);
 }
 .guide-panel {
   display: flex;

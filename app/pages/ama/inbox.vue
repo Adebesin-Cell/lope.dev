@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Dialog } from '@ark-ui/vue/dialog'
 import { ark } from '@ark-ui/vue/factory'
 import { css } from 'styled-system/css'
 import { button } from 'styled-system/recipes'
@@ -66,30 +67,11 @@ function step(dir: number) {
   active.value = (active.value + dir + len) % len
 }
 
-let returnFocus: HTMLElement | null = null
-function setInert(on: boolean) {
-  const app = document.getElementById('__nuxt')
-  if (app) app.inert = on
+const closeRef = useTemplateRef('close')
+const focusClose = () => closeRef.value
+function onOpenChange(next: boolean) {
+  if (!next) active.value = null
 }
-watch(active, (now, before) => {
-  if (now !== null && before === null) {
-    returnFocus = document.activeElement as HTMLElement | null
-    setInert(true)
-    nextTick(() => document.querySelector<HTMLElement>('.stage [data-close]')?.focus())
-  }
-  if (now === null && before !== null) {
-    setInert(false)
-    returnFocus?.focus()
-  }
-})
-onBeforeUnmount(() => setInert(false))
-
-useEventListener('keydown', (e: KeyboardEvent) => {
-  if (active.value === null) return
-  if (e.key === 'Escape') active.value = null
-  if (e.key === 'ArrowRight') step(1)
-  if (e.key === 'ArrowLeft') step(-1)
-})
 
 onMounted(() => {
   let saved: string | null = null
@@ -209,29 +191,43 @@ const spacer = css({ flex: '1' })
       </ark.p>
     </ark.div>
 
-    <Teleport to="body">
-      <div v-if="current && active !== null" class="stage" role="dialog" aria-modal="true" aria-label="Question card">
-        <div class="poster">
-          <AmaCard poster>
-            <div class="ama-row">
-              <span>Ask me<br />anything</span>
-              <span>№ {{ number(active) }}</span>
+    <Dialog.Root
+      :open="active !== null"
+      :initial-focus-el="focusClose"
+      lazy-mount
+      unmount-on-exit
+      @update:open="onOpenChange"
+    >
+      <Teleport to="body">
+        <Dialog.Positioner>
+          <Dialog.Content as-child aria-label="Question card">
+            <div class="stage" @keydown.left="step(-1)" @keydown.right="step(1)">
+              <template v-if="current && active !== null">
+                <div class="poster">
+                  <AmaCard poster>
+                    <div class="ama-row">
+                      <span>Ask me<br />anything</span>
+                      <span>№ {{ number(active) }}</span>
+                    </div>
+                    <p class="question" :data-size="size(current.text)">{{ current.text }}</p>
+                    <div class="ama-row bottom">
+                      <span>lope.adebesin.com/ama</span>
+                      <span>{{ fmt(current.createdAt) }}</span>
+                    </div>
+                  </AmaCard>
+                </div>
+                <div class="controls">
+                  <button type="button" aria-label="Previous question" @click="step(-1)">←</button>
+                  <button ref="close" type="button" @click="active = null">Close</button>
+                  <button type="button" @click="remove(current)">Delete</button>
+                  <button type="button" aria-label="Next question" @click="step(1)">→</button>
+                </div>
+              </template>
             </div>
-            <p class="question" :data-size="size(current.text)">{{ current.text }}</p>
-            <div class="ama-row bottom">
-              <span>lope.adebesin.com/ama</span>
-              <span>{{ fmt(current.createdAt) }}</span>
-            </div>
-          </AmaCard>
-        </div>
-        <div class="controls">
-          <button type="button" aria-label="Previous question" @click="step(-1)">←</button>
-          <button type="button" data-close @click="active = null">Close</button>
-          <button type="button" @click="remove(current)">Delete</button>
-          <button type="button" aria-label="Next question" @click="step(1)">→</button>
-        </div>
-      </div>
-    </Teleport>
+          </Dialog.Content>
+        </Dialog.Positioner>
+      </Teleport>
+    </Dialog.Root>
   </ark.article>
 </template>
 
