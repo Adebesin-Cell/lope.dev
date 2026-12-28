@@ -64,7 +64,7 @@ We shipped the first v6 pre-release today 🎉 It isn't stable yet, and I hope i
 
 Across all four, we did 90 stable releases, and the main packages passed 200 million downloads this year. I'm sure that number will be bigger by the time this post is out.
 
-We shipped way more than I can fit here, though. Every project in the Chakraverse is getting its own year in review, so I'll leave the details to those 😄 [Panda's](https://panda-css.com/blog/2026-year-in-review) is out already, and I'll add the others here when they're out. <!-- TODO: link the other reviews once they're out -->
+We shipped way more than I can fit here, though. Every project in the Chakraverse is getting its own year in review, so I'll leave the details to those 😄 [Panda's](https://panda-css.com/blog/2026-year-in-review) and [Ark's](https://ark-ui.com/blog/2026-year-in-review) are out already, and I'll add the others here when they're out. <!-- TODO: link the other reviews once they're out -->
 
 ## npmx
 
@@ -120,7 +120,7 @@ It also made me consistent. I always had plans to write, but not always a topic,
 
 Most of all, the Panda CSS and Chakra UI communities kept me going. Seeing people actually use Panda, talk about it and reply to these posts is what keeps me writing ❤️ I'm really grateful for all of you, and I'll keep writing.
 
-I also wrote 11 posts on the ecosystem blogs:
+I also wrote 12 posts on the ecosystem blogs:
 
 - [Zag v2](https://v2.zagjs.com/blog/zag-v2)
 - [One attribute per part](https://v2.zagjs.com/blog/one-attribute-per-part) in Zag
@@ -133,6 +133,7 @@ I also wrote 11 posts on the ecosystem blogs:
 - [Introducing Command](https://chakra-ui.com/blog/chakra-3.38-command)
 - [Q2 & Q3 2026 Recap](https://chakra-ui.com/blog/q2-q3-2026-recap) for Chakra UI
 - [2026 year in review](https://panda-css.com/blog/2026-year-in-review) for Panda CSS
+- [2026 year in review](https://ark-ui.com/blog/2026-year-in-review) for Ark UI
 
 ## Talks and events
 
