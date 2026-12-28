@@ -46,6 +46,7 @@ I also got to show up in a few places outside the Chakraverse this year:
 
 - I opened a PR to make [Ark UI a base for shadcn/ui](https://github.com/shadcn-ui/ui/pull/10121). It's still open, but seeing almost 250 reactions on it was wild 😅
 - I became a maintainer on [archiver](https://github.com/node-archiver/archiver) with Roman, who is bringing it back to life. I helped with the README, the migration guide and a few fixes, though I haven't been as active as I'd like. Next year, hopefully.
+- I've been building a [playground for next-intl](https://github.com/amannn/next-intl/pull/2084), a place to try translations, formatters and the Intl APIs right in the browser. It's not merged yet, but it's one I'm really excited about.
 - I added a Chakra UI and Ark UI playground and integration docs to [RedwoodSDK](https://github.com/redwoodjs/sdk), and LLM-friendly docs actions to [next-safe-action](https://github.com/next-safe-action/next-safe-action).
 
 ## What we shipped
