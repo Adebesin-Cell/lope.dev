@@ -102,7 +102,7 @@ The first-timers are the part I care about most. Every one of them is someone wh
 
 In November the whole team finally met in one room. I got the Midnight Rescue award, voted by the team, which says a lot about my sleep this year 😅 We had a lot of fun, and we talked about where we want to take it next. I wrote the long version in [A small wish](/blog/a-small-wish).
 
-In October I also started learning motion design, making ads for BethelFlow with [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen. Referral ads, giving ads, and a hiring video so far. I'm still early, but watching a static design come alive never gets old 😄
+In October I also started learning motion design, making launch videos and ads for BethelFlow, mostly with [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen. Release videos, referral and giving ads, our Wrapped launch, the church directory film, and a hiring video so far. I'm still early, but watching a static design come alive never gets old 😄
 
 ## Writing
 
