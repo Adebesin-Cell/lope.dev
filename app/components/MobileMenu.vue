@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Drawer } from '@ark-ui/vue/drawer'
 import { ark } from '@ark-ui/vue/factory'
 import { css, cx } from 'styled-system/css'
 import { link } from 'styled-system/recipes'
@@ -17,7 +18,7 @@ interface NavIcon {
   label: string
 }
 
-const props = defineProps<{
+defineProps<{
   open: boolean
   links: NavLink[]
   icons: NavIcon[]
@@ -29,64 +30,25 @@ const emit = defineEmits<{
 
 const route = useRoute()
 
-// Close on route change (a nav link was tapped).
 watch(
   () => route.fullPath,
   () => emit('close'),
 )
 
-const panelRef = ref<{ $el: HTMLElement }>()
-let lastFocused: HTMLElement | null = null
-
-// Lock scroll and make the page inert while open, so focus stays in the drawer; restore focus on close.
-watch(
-  () => props.open,
-  async (isOpen) => {
-    if (!import.meta.client) return
-    document.body.style.overflow = isOpen ? 'hidden' : ''
-    const root = document.getElementById('__nuxt')
-    if (root) root.inert = isOpen
-    if (isOpen) {
-      lastFocused = document.activeElement as HTMLElement | null
-      await nextTick()
-      panelRef.value?.$el.querySelector<HTMLElement>('button')?.focus()
-    } else {
-      lastFocused?.focus()
-    }
-  },
-)
-
-// Close on Escape.
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && props.open) emit('close')
-}
-
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', onKeydown)
-  if (import.meta.client) document.body.style.overflow = ''
-  const root = import.meta.client ? document.getElementById('__nuxt') : null
-  if (root) root.inert = false
+const fade = css.raw({
+  _open: { animation: 'overlayIn', _motionReduce: { animation: '[none]' } },
+  _closed: { animation: 'overlayOut', _motionReduce: { animation: '[none]' } },
 })
-
-const fade = {
-  enterActive: css({ transitionProperty: 'opacity', transitionDuration: 'normal', transitionTimingFunction: 'out' }),
-  leaveActive: css({ transitionProperty: 'opacity', transitionDuration: 'fast', transitionTimingFunction: 'in' }),
-  hidden: css({ opacity: '0' }),
-  shown: css({ opacity: '1' }),
-}
-const slide = {
-  enterActive: css({ transitionProperty: 'transform', transitionDuration: '[250ms]', transitionTimingFunction: 'out' }),
-  leaveActive: css({ transitionProperty: 'transform', transitionDuration: 'normal', transitionTimingFunction: 'in' }),
-  out: css({ transform: 'translateX(100%)' }),
-  in: css({ transform: 'translateX(0)' }),
-}
-const backdrop = css({ position: 'fixed', inset: '0', zIndex: '90', bg: 'black/60', display: { md: 'none' } })
-const panel = css({
+const backdrop = css(fade, { position: 'fixed', inset: '0', zIndex: '90', bg: 'black/60', display: { md: 'none' } })
+const positioner = css({
   position: 'fixed',
-  insetY: '0',
-  insetEnd: '0',
+  inset: '0',
   zIndex: '100',
+  display: { base: 'flex', md: 'none' },
+  justifyContent: 'flex-end',
+})
+const panel = css({
+  h: 'full',
   w: '80',
   maxW: '[85vw]',
   overflowY: 'auto',
@@ -94,6 +56,8 @@ const panel = css({
   borderColor: 'ink/10',
   bg: 'bg',
   display: { md: 'none' },
+  _open: { animation: 'drawerIn', _motionReduce: { animation: '[none]' } },
+  _closed: { animation: 'drawerOut', _motionReduce: { animation: '[none]' } },
 })
 const top = css({
   display: 'flex',
@@ -135,79 +99,57 @@ const rule = css({ mx: '4', h: '[1px]', bg: 'ink/10' })
 </script>
 
 <template>
-  <Teleport to="body">
-    <!-- Backdrop -->
-    <Transition
-      :enter-active-class="fade.enterActive"
-      :enter-from-class="fade.hidden"
-      :enter-to-class="fade.shown"
-      :leave-active-class="fade.leaveActive"
-      :leave-from-class="fade.shown"
-      :leave-to-class="fade.hidden"
-    >
-      <ark.div v-if="open" :class="backdrop" @click="emit('close')" />
-    </Transition>
-
-    <!-- Sliding drawer panel -->
-    <Transition
-      :enter-active-class="slide.enterActive"
-      :enter-from-class="slide.out"
-      :enter-to-class="slide.in"
-      :leave-active-class="slide.leaveActive"
-      :leave-from-class="slide.in"
-      :leave-to-class="slide.out"
-    >
-      <ark.div
-        v-if="open"
-        id="mobile-nav"
-        ref="panelRef"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menu"
-        :class="panel"
-      >
-        <!-- Drawer header -->
-        <ark.div :class="top">
-          <ark.span :class="title">Menu</ark.span>
-          <ark.button type="button" :class="closeButton" aria-label="Close menu" @click="emit('close')">
-            <ark.span class="i-lucide-x" aria-hidden="true" />
-          </ark.button>
-        </ark.div>
-
-        <!-- Pages section -->
-        <ark.div :class="section">
-          <ark.p :class="label">Pages</ark.p>
-          <ark.nav :class="list">
-            <NuxtLink v-for="l in links" :key="l.to" :to="l.to" :class="item" @click="emit('close')">
-              <ark.span :class="[l.icon, itemIcon]" aria-hidden="true" />
-              <ark.span>{{ l.label }}</ark.span>
-            </NuxtLink>
-          </ark.nav>
-        </ark.div>
-
-        <!-- Divider -->
-        <ark.div :class="rule" />
-
-        <!-- Elsewhere section -->
-        <ark.div :class="section">
-          <ark.p :class="label">Elsewhere</ark.p>
-          <ark.div :class="list">
-            <ark.a
-              v-for="i in icons"
-              :key="i.href"
-              :href="i.href"
-              :aria-label="i.label"
-              target="_blank"
-              rel="noopener"
-              :class="item"
-            >
-              <ark.span :class="[i.icon, itemIcon]" aria-hidden="true" />
-              <ark.span>{{ i.label }}</ark.span>
-              <ark.span :class="['i-lucide-arrow-up-right', external]" aria-hidden="true" />
-            </ark.a>
+  <Drawer.Root
+    :open="open"
+    swipe-direction="end"
+    :ids="{ content: 'mobile-nav' }"
+    lazy-mount
+    unmount-on-exit
+    @update:open="(next) => !next && emit('close')"
+  >
+    <Teleport to="body">
+      <Drawer.Backdrop :class="backdrop" />
+      <Drawer.Positioner :class="positioner">
+        <Drawer.Content :class="panel">
+          <ark.div :class="top">
+            <Drawer.Title :class="title">Menu</Drawer.Title>
+            <Drawer.CloseTrigger :class="closeButton" aria-label="Close menu">
+              <ark.span class="i-lucide-x" aria-hidden="true" />
+            </Drawer.CloseTrigger>
           </ark.div>
-        </ark.div>
-      </ark.div>
-    </Transition>
-  </Teleport>
+
+          <ark.div :class="section">
+            <ark.p :class="label">Pages</ark.p>
+            <ark.nav :class="list">
+              <NuxtLink v-for="l in links" :key="l.to" :to="l.to" :class="item" @click="emit('close')">
+                <ark.span :class="[l.icon, itemIcon]" aria-hidden="true" />
+                <ark.span>{{ l.label }}</ark.span>
+              </NuxtLink>
+            </ark.nav>
+          </ark.div>
+
+          <ark.div :class="rule" />
+
+          <ark.div :class="section">
+            <ark.p :class="label">Elsewhere</ark.p>
+            <ark.div :class="list">
+              <ark.a
+                v-for="i in icons"
+                :key="i.href"
+                :href="i.href"
+                :aria-label="i.label"
+                target="_blank"
+                rel="noopener"
+                :class="item"
+              >
+                <ark.span :class="[i.icon, itemIcon]" aria-hidden="true" />
+                <ark.span>{{ i.label }}</ark.span>
+                <ark.span :class="['i-lucide-arrow-up-right', external]" aria-hidden="true" />
+              </ark.a>
+            </ark.div>
+          </ark.div>
+        </Drawer.Content>
+      </Drawer.Positioner>
+    </Teleport>
+  </Drawer.Root>
 </template>

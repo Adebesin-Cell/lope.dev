@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CardFormat } from '~/composables/useHighlightCard'
+import { Dialog } from '@ark-ui/vue/dialog'
 import { ark } from '@ark-ui/vue/factory'
 import { css } from 'styled-system/css'
 import { button } from 'styled-system/recipes'
@@ -23,10 +24,10 @@ const slug = computed(
 const open = ref(false)
 const quote = ref('')
 const format = ref<CardFormat>('x')
-const copied = ref(false)
+const copied = refAutoReset(false, 1500)
 const canvasRef = ref<HTMLCanvasElement>()
-const dialogRef = ref<{ $el?: HTMLElement }>()
-let lastFocused: HTMLElement | null = null
+const contentRef = useTemplateRef('dialogContent')
+const focusContent = () => contentRef.value?.$el as HTMLElement
 
 const BLOCKS = 'p, li, blockquote, h1, h2, h3, h4, pre'
 
@@ -57,18 +58,9 @@ function onSelect() {
   if (!scope) return
   quote.value = paragraphs(sel, scope).slice(0, 600)
   sel.removeAllRanges()
-  lastFocused = document.activeElement as HTMLElement | null
   format.value = 'x'
   open.value = true
   track('highlight_opened', { quote: quote.value.slice(0, 200) })
-  document.body.style.overflow = 'hidden'
-  nextTick(() => dialogRef.value?.$el?.focus())
-}
-
-function close() {
-  open.value = false
-  document.body.style.overflow = ''
-  lastFocused?.focus()
 }
 
 async function download(fmt: CardFormat) {
@@ -103,34 +95,8 @@ async function copyCard() {
     }
     copied.value = true
     track('highlight_card_copied', { format: format.value, quote: quote.value.slice(0, 200) })
-    setTimeout(() => {
-      copied.value = false
-    }, 1500)
   }, 'image/png')
 }
-
-function trapTab(e: KeyboardEvent) {
-  if (e.key !== 'Tab') return
-  const nodes = dialogRef.value?.$el?.querySelectorAll<HTMLElement>('button:not([disabled])')
-  if (!nodes?.length) return
-  const first = nodes[0]!
-  const last = nodes[nodes.length - 1]!
-  const active = document.activeElement
-  if (e.shiftKey && (active === first || active === dialogRef.value?.$el)) {
-    last.focus()
-    e.preventDefault()
-  } else if (!e.shiftKey && active === last) {
-    first.focus()
-    e.preventDefault()
-  }
-}
-
-onKeyStroke('Escape', (e) => {
-  if (open.value) {
-    close()
-    e.preventDefault()
-  }
-})
 
 if (import.meta.client) {
   document.addEventListener('mouseup', onSelect)
@@ -138,29 +104,34 @@ if (import.meta.client) {
   onBeforeUnmount(() => {
     document.removeEventListener('mouseup', onSelect)
     document.removeEventListener('touchend', onSelect)
-    document.body.style.overflow = ''
   })
 }
 
-const fadeActiveIn = css({
-  transitionProperty: 'opacity',
-  transitionDuration: 'normal',
-  transitionTimingFunction: 'out',
+const fade = css.raw({
+  _open: { animation: 'overlayIn', _motionReduce: { animation: '[none]' } },
+  _closed: { animation: 'overlayOut', _motionReduce: { animation: '[none]' } },
 })
-const fadeActiveOut = css({ transitionProperty: 'opacity', transitionDuration: 'fast', transitionTimingFunction: 'in' })
-const hidden = css({ opacity: '0' })
-const overlay = css({
+const backdrop = css(fade, {
+  position: 'fixed',
+  inset: '0',
+  zIndex: '200',
+  bg: 'black/55',
+  backdropFilter: '[blur(12px)]',
+})
+const positioner = css({
   position: 'fixed',
   inset: '0',
   zIndex: '200',
   display: 'flex',
-  flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
-  gap: '5',
-  bg: 'black/55',
   p: '6',
-  backdropFilter: '[blur(12px)]',
+})
+const content = css(fade, {
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: '5',
   outline: 'none',
 })
 const actions = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '2.5' })
@@ -186,56 +157,44 @@ const offscreen = css({ display: 'none' })
 
 <template>
   <ClientOnly>
-    <Teleport to="body">
-      <Transition
-        :enter-active-class="fadeActiveIn"
-        :enter-from-class="hidden"
-        :leave-active-class="fadeActiveOut"
-        :leave-to-class="hidden"
-      >
-        <ark.div
-          v-if="open"
-          ref="dialogRef"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Share this highlight"
-          tabindex="-1"
-          :class="overlay"
-          @click.self="close"
-          @keydown="trapTab"
-        >
-          <ShareCard :quote="quote" :title="title" :url="url" :year="year" :format="format" />
+    <Dialog.Root v-model:open="open" :initial-focus-el="focusContent" lazy-mount unmount-on-exit>
+      <Teleport to="body">
+        <Dialog.Backdrop :class="backdrop" />
+        <Dialog.Positioner :class="positioner">
+          <Dialog.Content ref="dialogContent" aria-label="Share this highlight" :class="content">
+            <ShareCard :quote="quote" :title="title" :url="url" :year="year" :format="format" />
 
-          <ark.div :class="actions">
-            <ark.button
-              type="button"
-              aria-label="Save a square card for Instagram"
-              :class="format === 'ig' ? solid : ghost"
-              @click="download('ig')"
-            >
-              <ark.span class="i-lucide-arrow-down" aria-hidden="true" /> Save for Instagram
-            </ark.button>
-            <ark.button
-              type="button"
-              aria-label="Save a wide card for X"
-              :class="format === 'x' ? solid : ghost"
-              @click="download('x')"
-            >
-              <ark.span class="i-lucide-arrow-down" aria-hidden="true" /> Save for X
-            </ark.button>
-            <ark.button type="button" aria-label="Copy the card to your clipboard" :class="ghost" @click="copyCard">
-              <ark.span :class="copied ? 'i-lucide-check' : 'i-lucide-copy'" aria-hidden="true" />
-              {{ copied ? 'Copied' : 'Copy' }}
-            </ark.button>
-          </ark.div>
+            <ark.div :class="actions">
+              <ark.button
+                type="button"
+                aria-label="Save a square card for Instagram"
+                :class="format === 'ig' ? solid : ghost"
+                @click="download('ig')"
+              >
+                <ark.span class="i-lucide-arrow-down" aria-hidden="true" /> Save for Instagram
+              </ark.button>
+              <ark.button
+                type="button"
+                aria-label="Save a wide card for X"
+                :class="format === 'x' ? solid : ghost"
+                @click="download('x')"
+              >
+                <ark.span class="i-lucide-arrow-down" aria-hidden="true" /> Save for X
+              </ark.button>
+              <ark.button type="button" aria-label="Copy the card to your clipboard" :class="ghost" @click="copyCard">
+                <ark.span :class="copied ? 'i-lucide-check' : 'i-lucide-copy'" aria-hidden="true" />
+                {{ copied ? 'Copied' : 'Copy' }}
+              </ark.button>
+            </ark.div>
 
-          <ark.button type="button" aria-label="Close" title="Close (Esc)" :class="closeButton" @click="close">
-            <ark.span :class="['i-lucide-x', closeIcon]" aria-hidden="true" />
-          </ark.button>
+            <Dialog.CloseTrigger aria-label="Close" title="Close (Esc)" :class="closeButton">
+              <ark.span :class="['i-lucide-x', closeIcon]" aria-hidden="true" />
+            </Dialog.CloseTrigger>
 
-          <canvas ref="canvasRef" :class="offscreen" aria-hidden="true" />
-        </ark.div>
-      </Transition>
-    </Teleport>
+            <canvas ref="canvasRef" :class="offscreen" aria-hidden="true" />
+          </Dialog.Content>
+        </Dialog.Positioner>
+      </Teleport>
+    </Dialog.Root>
   </ClientOnly>
 </template>

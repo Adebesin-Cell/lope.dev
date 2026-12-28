@@ -2,6 +2,7 @@
 import { css } from 'styled-system/css'
 import { prose } from 'styled-system/recipes'
 import { ark } from '@ark-ui/vue/factory'
+import { Clipboard } from '@ark-ui/vue/clipboard'
 import { isScheduled } from '~~/shared/utils/published'
 import { anchorRedirects } from '~~/shared/redirects'
 
@@ -119,16 +120,7 @@ useIntersectionObserver(endEl, ([entry]) => {
   if (atEnd) finish()
 })
 onBeforeUnmount(() => clearTimeout(readTimer))
-const copied = ref(false)
-async function copyLink() {
-  if (!import.meta.client) return
-  await navigator.clipboard.writeText(postUrl.value)
-  track('post_shared', { network: 'copy_link' })
-  copied.value = true
-  setTimeout(() => {
-    copied.value = false
-  }, 1500)
-}
+const copyTranslations = { triggerLabel: (copied: boolean) => (copied ? 'Link copied' : 'Copy link to this post') }
 
 function fmt(d?: string) {
   if (!d) return ''
@@ -184,8 +176,8 @@ const share = css({
   color: 'ink.muted',
 })
 const shareLink = css({ display: 'inline-flex', alignItems: 'center', transition: 'colors', _hover: { color: 'ink' } })
+const copyRoot = css({ ms: 'auto' })
 const copyButton = css({
-  ml: 'auto',
   display: 'inline-flex',
   alignItems: 'center',
   gap: '1.5',
@@ -276,10 +268,30 @@ const discuss = css({ color: 'ink', textDecoration: 'underline', _hover: { color
       >
         <ark.span :class="p.icon" aria-hidden="true" />
       </ark.a>
-      <ark.button type="button" :class="copyButton" @click="copyLink">
-        <ark.span :class="copied ? 'i-lucide-check' : 'i-lucide-link'" aria-hidden="true" />
-        <ark.span aria-live="polite">{{ copied ? 'Link copied' : 'Copy link to this post' }}</ark.span>
-      </ark.button>
+      <Clipboard.Root
+        :model-value="postUrl"
+        :timeout="1500"
+        :translations="copyTranslations"
+        :class="copyRoot"
+        @status-change="track('post_shared', { network: 'copy_link' })"
+      >
+        <Clipboard.Trigger :class="copyButton">
+          <Clipboard.Indicator as-child>
+            <ark.span class="i-lucide-link" aria-hidden="true" />
+            <template #copied>
+              <ark.span class="i-lucide-check" aria-hidden="true" />
+            </template>
+          </Clipboard.Indicator>
+          <ark.span aria-live="polite">
+            <Clipboard.Indicator as-child>
+              <ark.span>Copy link to this post</ark.span>
+              <template #copied>
+                <ark.span>Link copied</ark.span>
+              </template>
+            </Clipboard.Indicator>
+          </ark.span>
+        </Clipboard.Trigger>
+      </Clipboard.Root>
     </ark.div>
 
     <ark.footer v-if="post.canonical" :class="footer">

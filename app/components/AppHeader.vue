@@ -19,7 +19,6 @@ const icons = [
   { href: '/feed.xml', icon: 'i-lucide-rss', label: 'RSS' },
 ]
 
-// Mobile menu state — opens a full-height slide-over drawer below md.
 const open = ref(false)
 
 const header = css({ position: 'relative', zIndex: '50' })
@@ -41,7 +40,6 @@ const menuButton = cx(navLink, css({ fontSize: 'xl', display: { md: 'none' } }))
 
 <template>
   <ark.header :class="header">
-    <!-- Pinned separately from the nav, so it stays put on wide screens. -->
     <Logo :class="logo" />
 
     <ark.nav :class="nav">
@@ -81,7 +79,6 @@ const menuButton = cx(navLink, css({ fontSize: 'xl', display: { md: 'none' } }))
       </ark.div>
     </ark.nav>
 
-    <!-- Mobile slide-over drawer -->
     <MobileMenu :open="open" :links="links" :icons="icons" @close="open = false" />
   </ark.header>
 </template>
