@@ -20,6 +20,12 @@ const icons = [
 ]
 
 const open = ref(false)
+const menuUsed = ref(false)
+
+function openMenu() {
+  menuUsed.value = true
+  open.value = true
+}
 
 const header = css({ position: 'relative', zIndex: '50' })
 const logo = css({ position: { base: 'absolute', xl: 'fixed' }, m: '5', userSelect: 'none', outline: 'none' })
@@ -72,13 +78,13 @@ const menuButton = cx(navLink, css({ fontSize: 'xl', display: { md: 'none' } }))
           :aria-expanded="open"
           aria-controls="mobile-nav"
           aria-label="Open menu"
-          @click="open = true"
+          @click="openMenu"
         >
           <ark.span class="i-lucide-menu" aria-hidden="true" />
         </ark.button>
       </ark.div>
     </ark.nav>
 
-    <MobileMenu :open="open" :links="links" :icons="icons" @close="open = false" />
+    <LazyMobileMenu v-if="menuUsed" :open="open" :links="links" :icons="icons" @close="open = false" />
   </ark.header>
 </template>

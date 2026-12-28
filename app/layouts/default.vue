@@ -50,6 +50,5 @@ const main = css({
     </ark.main>
     <AppFooter />
     <ScrollToTop />
-    <ImageZoom />
   </ark.div>
 </template>

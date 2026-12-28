@@ -253,6 +253,7 @@ const discuss = css({ color: 'ink', textDecoration: 'underline', _hover: { color
     <SeriesCard v-if="post.series" :name="post.series" />
 
     <HighlightShare :title="shareTitle" :url="postUrl" :date="post.date" />
+    <ImageZoom />
 
     <ark.div :class="share">
       <ark.span>Find me on</ark.span>

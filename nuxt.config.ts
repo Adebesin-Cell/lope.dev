@@ -121,6 +121,7 @@ export default defineNuxtConfig({
             codeSplitting: {
               groups: [
                 { name: 'app', tags: ['$initial'], priority: 3 },
+                { name: 'ark', test: /node_modules[\\/]@(ark-ui|zag-js)[\\/]/, minShareCount: 2, priority: 2.5 },
                 {
                   name: 'shared',
                   minShareCount: 2,
