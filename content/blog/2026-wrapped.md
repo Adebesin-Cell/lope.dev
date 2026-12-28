@@ -22,7 +22,7 @@ So this is my 2026, wrapped.
 
 ## School
 
-I finished school this year. B.Eng in Computer Engineering at FUTA, with a 2:1. It took five years, and ASUU did a number on us along the way 😅 Fun fact: I got a 5.00 in my Industrial Training semester, and I'm still happy about that one.
+I finished school this year. B.Eng in Computer Engineering at FUTA, with a 2:1. It took five years, and ASUU did a number on us along the way 😅 Fun fact: I got a 5.00 in my Industrial Training semester, and I'm still happy about that one. I was also inducted into the Nigerian Society of Engineers at convocation, so it's officially Engr. Lope now 😄
 
 ::photos
 ![Me in my blue convocation gown, smiling and holding up my cap while sheets of paper fly around me.](/images/blog/2026-wrapped/convocation.jpg)
