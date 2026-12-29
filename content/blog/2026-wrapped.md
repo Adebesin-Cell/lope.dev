@@ -78,6 +78,7 @@ I built the [brand page](https://npmx.dev/brand), with logo downloads and a logo
 
 ::photos
 ![The npmx brand page in dark mode: the npmx wordmark on dark and light backgrounds, each with SVG and PNG download buttons.](/images/blog/2026-wrapped/npmx-brand.jpg)
+![The logo customiser on the npmx brand page: the npmx wordmark with its slash recoloured coral, a row of accent colours, a dark or light background toggle, and SVG and PNG downloads.](/images/blog/2026-wrapped/npmx-brand-recolour.jpg)
 ![The npmx noodles archive in dark mode: the word noodles in a circle over the moon, with the latest noodle logos in cards below.](/images/blog/2026-wrapped/npmx-noodles.jpg)
 ![The Artemis II noodle's own page on npmx: the moon-themed npmx logo, its active dates, the PR it shipped in, and credits to Alex Savelyeva and Alfon.](/images/blog/2026-wrapped/npmx-noodle-artemis.jpg)
 ::
