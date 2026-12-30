@@ -211,7 +211,7 @@ A few people I want to name:
 - **[Sage](https://adebayosegun.com)**, for trusting me with Chakra, Ark, Zag and Panda.
 - **[Esther](https://estheradebayo.dev)**, my fellow maintainer across the Chakraverse, who is just amazing.
 - **[Kevin Kalisa](https://github.com/kalisaNkevin)**, who shipped components like DateInput and the command palette across Ark and Chakra this year.
-- **[Drey](https://www.linkedin.com/in/damilare-bakare/)**, my co-founder at BethelFlow, for starting this with me and trusting me with it.
+- **[Drey](https://www.iamdrebakare.com/)**, my co-founder at BethelFlow, for starting this with me and trusting me with it.
 
 ## 2027
 
