@@ -33,7 +33,9 @@ function attr(props: Record<string, unknown> | undefined, key: string) {
 // MDC components have no HTML equivalent, so without a mapping here they
 // serialize as their own tag name and render as nothing in a feed reader.
 function componentToHtml(tag: string, props: Record<string, unknown> | undefined, body: string) {
-  if (tag === 'subtitle') return body
+  if (tag === 'subtitle' || tag === 'accent-demo') return body
+
+  if (tag === 'accent-board') return '<p><em>The live demo is on the site.</em></p>'
 
   if (tag === 'guide') {
     const meta = [attr(props, 'time'), attr(props, 'team')].filter(Boolean).join(' &#183; ')

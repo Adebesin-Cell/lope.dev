@@ -113,7 +113,12 @@ export default defineNuxtConfig({
       vercelEnv: process.env.VERCEL_ENV || '',
     },
   },
+  vue: {
+    compilerOptions: { isCustomElement: (tag) => tag.startsWith('ark-') },
+  },
   vite: {
+    vueJsx: { exclude: [/app[\\/]demos[\\/]/] },
+    oxc: { include: [/app[\\/]demos[\\/].*\.jsx$/] },
     $client: {
       build: {
         rolldownOptions: {
@@ -121,7 +126,12 @@ export default defineNuxtConfig({
             codeSplitting: {
               groups: [
                 { name: 'app', tags: ['$initial'], priority: 3 },
-                { name: 'ark', test: /node_modules[\\/]@(ark-ui|zag-js)[\\/]/, minShareCount: 2, priority: 2.5 },
+                {
+                  name: 'ark',
+                  test: /^(?!.*@ark-ui[\\/]web[\\/]).*node_modules[\\/]@(ark-ui|zag-js)[\\/]/,
+                  minShareCount: 2,
+                  priority: 2.5,
+                },
                 {
                   name: 'shared',
                   minShareCount: 2,

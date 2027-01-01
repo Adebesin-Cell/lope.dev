@@ -1,4 +1,4 @@
-import { defineConfig, defineRecipe, defineTextStyles } from '@pandacss/dev'
+import { defineConfig, defineRecipe, defineSlotRecipe, defineTextStyles } from '@pandacss/dev'
 import { typographyPreset } from '@pandacss/preset-typography'
 
 const chip = defineRecipe({
@@ -51,9 +51,123 @@ const button = defineRecipe({
         color: 'bg',
         _hover: { opacity: '0.9' },
       },
+      accent: {
+        bg: 'accent',
+        color: 'accent.fg',
+        boxShadow: '[inset 0 0 0 1px color-mix(in srgb, var(--colors-ink) 18%, transparent)]',
+        transition: '[opacity 0.15s, transform 0.15s]',
+        _hover: { opacity: '0.9' },
+      },
     },
   },
   defaultVariants: { variant: 'ghost' },
+})
+
+const pickerThumb = {
+  boxSize: '4',
+  rounded: 'full',
+  borderWidth: '2px',
+  borderColor: 'white',
+  boxShadow: '[0 0 0 1px rgb(0 0 0 / 0.35)]',
+  transform: 'translate(-50%, -50%)',
+  outline: 'none',
+  _focusVisible: { boxShadow: '[0 0 0 1px rgb(0 0 0 / 0.35), 0 0 0 4px {colors.ink}]' },
+}
+
+const colorPicker = defineSlotRecipe({
+  className: 'color-picker',
+  description: 'Inline colour picker, shared by every framework that renders Ark UI',
+  slots: [
+    'root',
+    'label',
+    'area',
+    'areaBackground',
+    'areaThumb',
+    'slider',
+    'sliderTrack',
+    'sliderThumb',
+    'control',
+    'field',
+    'valueSwatch',
+    'input',
+    'swatchGroup',
+    'swatchTrigger',
+    'swatch',
+  ],
+  base: {
+    root: { display: 'flex!', flexDirection: 'column', gap: '3', w: 'full', maxW: '64' },
+    label: { fontSize: 'sm', fontWeight: 'medium', color: 'ink' },
+    area: { display: 'block', position: 'relative', h: '40', rounded: 'md', touchAction: 'none' },
+    areaBackground: { display: 'block', boxSize: 'full', rounded: 'md' },
+    areaThumb: pickerThumb,
+    slider: { display: 'block', position: 'relative', h: '3', rounded: 'full', touchAction: 'none' },
+    sliderTrack: { display: 'block', boxSize: 'full', rounded: 'full' },
+    sliderThumb: pickerThumb,
+    control: {
+      display: 'grid!',
+      gridTemplateColumns: '[2.4fr 1fr 1fr 1fr]',
+      gap: '2',
+      '@media (max-width: 374px)': {
+        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+        '& > :first-child': { gridColumn: '1 / -1' },
+      },
+    },
+    field: {
+      display: 'grid',
+      gridTemplateColumns: 'minmax(0, 1fr)',
+      alignItems: 'center',
+      columnGap: '2',
+      minW: '0',
+      px: { base: '2', md: '3' },
+      py: '2',
+      rounded: 'lg',
+      borderWidth: '1px',
+      borderColor: 'ink/10',
+      bg: 'ink/5',
+      fontSize: 'xs',
+      color: 'ink.muted',
+      '&:has(ark-color-picker-value-swatch)': { gridTemplateColumns: 'auto minmax(0, 1fr)' },
+      '&:focus-within': { outline: '2px solid', outlineColor: 'ink/60', outlineOffset: '2px' },
+    },
+    valueSwatch: {
+      display: 'block',
+      gridRow: 'span 2',
+      boxSize: { base: '5', md: '8' },
+      rounded: 'md',
+      borderWidth: '1px',
+      borderColor: 'ink/22',
+    },
+    input: {
+      display: 'block',
+      w: 'full',
+      minW: '0',
+      bg: 'transparent',
+      color: 'ink',
+      fontWeight: 'semibold',
+      fontVariantNumeric: 'tabular-nums',
+      fontSize: { base: 'md', md: 'sm' },
+      appearance: 'textfield',
+      '&::-webkit-inner-spin-button, &::-webkit-outer-spin-button': { appearance: 'none', m: '0' },
+      _focusVisible: { outline: 'none' },
+    },
+    swatchGroup: { display: 'grid!', gridTemplateColumns: 'repeat(8, minmax(0, 1fr))', gap: '2' },
+    swatchTrigger: {
+      display: 'block',
+      w: 'full',
+      rounded: 'md',
+      cursor: 'pointer',
+      _focusVisible: { outline: '2px solid', outlineColor: 'ink/60', outlineOffset: '5px' },
+    },
+    swatch: {
+      display: 'block',
+      w: 'full',
+      aspectRatio: 'square',
+      rounded: 'md',
+      borderWidth: '1px',
+      borderColor: 'ink/22',
+      _checked: { outline: '2px solid', outlineColor: 'ink', outlineOffset: '2px' },
+    },
+  },
 })
 
 const link = defineRecipe({
@@ -127,11 +241,12 @@ export default defineConfig({
     '@pandacss/preset-panda',
     typographyPreset({ semanticTokens: { enabled: false } }),
   ],
-  include: ['./app/**/*.{vue,ts}', './shared/**/*.ts'],
+  include: ['./app/**/*.{vue,ts,jsx}', './shared/**/*.ts'],
   exclude: ['./app/components/OgImage/**'],
   outdir: 'styled-system',
   preflight: true,
   strictTokens: true,
+  staticCss: { recipes: { colorPicker: ['*'] } },
   optimize: { removeUnusedTokens: true, removeUnusedKeyframes: true },
   conditions: {
     extend: {
@@ -246,6 +361,7 @@ export default defineConfig({
       },
       textStyles,
       recipes: { chip, button, link, prose: proseExtension },
+      slotRecipes: { colorPicker },
       keyframes: {
         draw: {
           '0%': { strokeDashoffset: '1' },

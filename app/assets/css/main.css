@@ -118,3 +118,33 @@
     text-decoration: var(--shiki-dark-text-decoration);
   }
 }
+
+@font-face {
+  font-family: 'Inter Fallback: Helvetica Neue';
+  src: local('Helvetica Neue Bold'), local('HelveticaNeue-Bold');
+  font-weight: 600 700;
+  size-adjust: 101.94%;
+  ascent-override: 95.03%;
+  descent-override: 23.66%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback: Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 700;
+  size-adjust: 102.26%;
+  ascent-override: 94.73%;
+  descent-override: 23.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback: Liberation Sans';
+  src: local('Liberation Sans Bold'), local('LiberationSans-Bold');
+  font-weight: 600 700;
+  size-adjust: 102.26%;
+  ascent-override: 94.73%;
+  descent-override: 23.59%;
+  line-gap-override: 0%;
+}
