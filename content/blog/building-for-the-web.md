@@ -2,7 +2,7 @@
 title: Building for the web
 description: "A first taste of Ark UI's new web components. One color picker, styled once with Panda CSS, used in plain HTML, React and Vue, recolouring the page it sits on."
 seoTitle: "Building for the web: one design system in HTML, React and Vue with Ark UI web components and Panda CSS"
-date: 2027-01-07
+date: 2027-01-05
 draft: true
 ---
 
