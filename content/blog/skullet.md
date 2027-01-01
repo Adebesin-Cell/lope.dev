@@ -63,7 +63,13 @@ Skullet isn't the only one with this idea. [Boneyard](https://github.com/0xGF/bo
 
 The difference is when it measures. On the web, Boneyard opens your app in a headless browser while you're building, and saves the shapes to files. Skullet measures in the page, while it's loading, so there are no files to generate. Boneyard also works with Angular and React Native, which Skullet doesn't have a version for yet.
 
-I use Skullet because that's what we use at work, and I haven't tried Boneyard yet. If you're on React Native, I'd start there.
+I use Skullet because that's what we use at work, but I tried Boneyard on the same card too, in a small Vue app. I gave both the same sample data and checked 13 screen widths.
+
+Boneyard captures three widths by default, and at those three, the line under the card moved less than a pixel. In between, the text sometimes wrapped differently, and it moved by up to 45px. Capturing more widths fixed most of that. When I added a line to the card, I had to capture it again.
+
+Skullet wasn't perfect either. At one width, my sample took one more line than the real text, and it moved by 23px.
+
+With Boneyard, the measuring is already done before anyone opens your site. If you're on React Native, I'd start there.
 
 ## What to watch for
 
