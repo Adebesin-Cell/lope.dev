@@ -2,7 +2,7 @@
 title: Fighting shifting skeletons
 description: "Skullet is a tool I use every day. It draws a loading skeleton from the real component, so the page doesn't shift when the data arrives."
 seoTitle: "Skullet: loading skeletons measured from your real components, with no layout shift"
-date: 2027-01-14
+date: 2027-01-04
 draft: true
 ---
 
