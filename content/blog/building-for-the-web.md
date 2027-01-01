@@ -2,7 +2,7 @@
 title: Building for the web
 description: "A first taste of Ark UI's new web components. One color picker, styled once with Panda CSS, used in plain HTML, React and Vue, recolouring the page it sits on."
 seoTitle: "Building for the web: one design system in HTML, React and Vue with Ark UI web components and Panda CSS"
-date: 2027-01-05
+date: 2027-01-02
 ---
 
 ::subtitle
@@ -12,7 +12,7 @@ One color picker. Plain HTML, React and Vue.
 ::accent-board
 ::
 
-*Drag the colour, then switch tabs. It's the same picker in all three.*
+*Drag the colour, then switch tabs. It's the same picker in all three. The board is based on [Color picker for graphic editor](https://dribbble.com/shots/18753972-Color-picker-for-graphic-editor) by [Egor Kosmachev](https://dribbble.com/kosmachev).*
 
 FYI, all the demos in this post are made with web components 😄
 
@@ -34,7 +34,7 @@ Let's build for the web.
 
 ## Try it first
 
-Drag the colour around. The poster, the palette, the button and even the links in this post all follow it.
+Drag the colour around. The poster, the switch, the button and even the links in this post all follow it.
 
 ::accent-demo
 ```html
@@ -52,37 +52,80 @@ Drag the colour around. The poster, the palette, the button and even the links i
   </ark-color-picker-channel-slider>
 
   <ark-color-picker-control class="color-picker__control">
-    <ark-color-picker-value-swatch class="color-picker__valueSwatch"></ark-color-picker-value-swatch>
-    <ark-color-picker-channel-input channel="hex">
-      <input class="color-picker__input" />
-    </ark-color-picker-channel-input>
+    <label class="color-picker__field">
+      <ark-color-picker-value-swatch class="color-picker__valueSwatch"></ark-color-picker-value-swatch>
+      Hex
+      <ark-color-picker-channel-input channel="hex"><input class="color-picker__input" /></ark-color-picker-channel-input>
+    </label>
+    <label class="color-picker__field">
+      R
+      <ark-color-picker-channel-input channel="red"><input class="color-picker__input" /></ark-color-picker-channel-input>
+    </label>
+    <label class="color-picker__field">
+      G
+      <ark-color-picker-channel-input channel="green"><input class="color-picker__input" /></ark-color-picker-channel-input>
+    </label>
+    <label class="color-picker__field">
+      B
+      <ark-color-picker-channel-input channel="blue"><input class="color-picker__input" /></ark-color-picker-channel-input>
+    </label>
   </ark-color-picker-control>
 
   <ark-color-picker-swatch-group class="color-picker__swatchGroup">
-    <ark-color-picker-swatch-trigger value="#f6e458">
-      <button class="color-picker__swatchTrigger">
-        <ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch>
-      </button>
-    </ark-color-picker-swatch-trigger>
     <ark-color-picker-swatch-trigger value="#ff6b4a">
-      <button class="color-picker__swatchTrigger">
-        <ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch>
-      </button>
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#ff9457">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#ffb84d">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#f6e458">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
     </ark-color-picker-swatch-trigger>
     <ark-color-picker-swatch-trigger value="#3ecf8e">
-      <button class="color-picker__swatchTrigger">
-        <ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch>
-      </button>
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#2a9d78">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#38bdf8">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#3b82f6">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
     </ark-color-picker-swatch-trigger>
     <ark-color-picker-swatch-trigger value="#7755ff">
-      <button class="color-picker__swatchTrigger">
-        <ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch>
-      </button>
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#b25cf5">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#ff7ab8">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#f43f5e">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#8a5a3b">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#62636f">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#24242e">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
+    </ark-color-picker-swatch-trigger>
+    <ark-color-picker-swatch-trigger value="#ffffff">
+      <button class="color-picker__swatchTrigger"><ark-color-picker-swatch class="color-picker__swatch"></ark-color-picker-swatch></button>
     </ark-color-picker-swatch-trigger>
   </ark-color-picker-swatch-group>
 </ark-color-picker>
 ```
 ::
+
+*The design is based on [Color Picker UI](https://dribbble.com/shots/27993432-Challenge-060-Color-Picker-UI-Daily-UI) by Kuldeep Goswami.*
 
 That isn't a Vue component, even though this site is [built with Nuxt](/blog/practice-what-you-maintain). Open "See the HTML" under it. That code is what's running.
 
@@ -156,7 +199,7 @@ export const colorPicker = defineSlotRecipe({
 })
 ```
 
-I've cut it down here, the real one has 14 slots. Each slot becomes a class you can read, like `color-picker__root` and `color-picker__slider`. That's why I picked a recipe from the config over `css()`: you can type those names by hand in an HTML file.
+I've cut it down here, the real one has 15 slots. Each slot becomes a class you can read, like `color-picker__root` and `color-picker__slider`. That's why I picked a recipe from the config over `css()`: you can type those names by hand in an HTML file.
 
 There are two catches. The first is that Panda only writes the CSS it can see you using, and [it finds that by reading your source](/blog/panda-never-runs-your-code). It isn't reading my HTML file, so when I add the recipe to my config, I also tell Panda to keep it:
 

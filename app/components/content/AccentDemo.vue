@@ -23,23 +23,28 @@ onMounted(async () => {
   if (article) trackAccent(article)
 })
 
-const frame = css({ my: '8', borderWidth: '1px', borderColor: 'ink/10', rounded: '2xl', overflow: 'hidden' })
-const body = css({
-  display: 'flex',
-  flexDirection: { base: 'column', md: 'row' },
-  alignItems: { base: 'center', md: 'stretch' },
-  gap: '3',
-  p: { base: '3', md: '5' },
+const frame = css({
+  my: '8',
+  mx: { md: '[min(0px, calc(50% - min(29rem, 50vw - 5rem)))]' },
+  borderWidth: '1px',
+  borderColor: 'ink/10',
+  rounded: '2xl',
+  overflow: 'hidden',
 })
-const panel = css({
-  w: { base: 'full', md: '72' },
-  flexShrink: '0',
-  p: '4',
-  rounded: 'xl',
+const body = css({
+  display: 'grid',
+  gridTemplateColumns: { base: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },
+  gap: { base: '6', md: '8' },
+  p: { base: '4', md: '8' },
   bg: 'bg',
-  boxShadow: '[0 8px 24px -12px rgb(0 0 0 / 0.35)]',
-  '& > *': { maxW: 'full', h: 'full' },
-  '& ark-color-picker-area': { flexGrow: '1' },
+  color: 'ink',
+})
+const picker = css({
+  '& ark-color-picker': { maxW: 'full', gap: '5' },
+  '& ark-color-picker-label': { fontSize: 'xl', fontWeight: 'semibold' },
+  '& ark-color-picker-area, & ark-color-picker-area-background': { rounded: 'xl' },
+  '& ark-color-picker-area': { h: { base: '48', md: '60' } },
+  '& ark-color-picker-area-thumb, & ark-color-picker-channel-slider-thumb': { boxSize: '6', borderWidth: '3px' },
 })
 const source = css({ borderTopWidth: '1px', borderColor: 'ink/10', '& pre': { my: '0', rounded: '[0]', borderWidth: '0' } })
 const summary = css({
@@ -55,9 +60,9 @@ const summary = css({
 
 <template>
   <div :class="['accent-scope', frame]">
-    <div :class="['not-prose', 'accent-tint', body]">
-      <div ref="stage" :class="panel" v-html="html" />
+    <div :class="['not-prose', body]" data-demo="accent">
       <AccentPreview />
+      <div ref="stage" :class="picker" v-html="html" />
     </div>
     <details :class="source">
       <summary :class="summary">See the HTML</summary>
