@@ -23,11 +23,11 @@ I took my time with this one. It's a new year, and I wanted to think properly ab
 
 So I'm starting with one that has a bit of everything.
 
-I spent most of last year on Ark UI v6. Ark gives you how a component behaves, like the keyboard support, the focus and the accessibility, and leaves how it looks to you. That second part is where Panda comes in.
+I spent most of last year on [Ark UI v6](/blog/2026-wrapped). [Ark](https://ark-ui.com) gives you how a component behaves, like the keyboard support, the focus and the accessibility, and leaves how it looks to you. That second part is where [Panda](https://panda-css.com) comes in.
 
-Until now, you used Ark through a framework: React, Vue, Solid or Svelte. We recently put out an early release of v6, and it comes with something new: web components. The same behaviour, as HTML elements you can use on any page.
+Until now, you used Ark through a framework: React, Vue, Solid or Svelte. We recently put out [an early release of v6](https://github.com/chakra-ui/ark/discussions/3997#discussioncomment-20802831), and it comes with something new: web components. The same behaviour, as HTML elements you can use on any page.
 
-I think that's really cool if you're building a design system. You can build it once, then use it in React, in Vue, or in a plain HTML file, and it still looks and feels like the same product.
+I think that's really cool if you're [building a design system](/blog/ship-a-design-system). You can build it once, then use it in React, in Vue, or in a plain HTML file, and it still looks and feels like the same product.
 
 So here's a first taste. We'll take a color picker, style it once with Panda, and put it in all three. Then we'll use it to change the colour of this page.
 
@@ -85,7 +85,7 @@ Drag the colour around. The poster, the palette, the button and even the links i
 ```
 ::
 
-That isn't a Vue component, even though this site is built with Nuxt. Open "See the HTML" under it. That code is what's running.
+That isn't a Vue component, even though this site is [built with Nuxt](/blog/practice-what-you-maintain). Open "See the HTML" under it. That code is what's running.
 
 You can also leave the mouse alone. Tab into the colour area and use the arrow keys. I didn't write any code for that, Ark did.
 
@@ -129,7 +129,7 @@ Loading the file registers the elements with the browser. Until then they're jus
 
 Ark's elements don't use shadow DOM. With shadow DOM, a component keeps its markup in its own little tree, and the styles on your page can't reach inside it. Ark's parts sit in the page like any other element, so a class can reach them.
 
-And a class is what Panda gives you. This picker is one slot recipe:
+And a class is what Panda gives you. This picker is one [slot recipe](/blog/every-style-is-an-atom#where-atoms-stop):
 
 ```ts
 import { defineSlotRecipe } from '@pandacss/dev'
@@ -172,7 +172,7 @@ export default defineConfig({
 })
 ```
 
-Without `staticCss`, the classes are on the page and there's no CSS for them.
+Without `staticCss`, the classes are on the page and there's [no CSS for them](/blog/know-what-your-css-actually-uses#why-is-my-panda-css-style-missing).
 
 The second is the `!` in `display: 'flex!'`. My first version didn't have it, and the swatches stacked on top of each other. Ark gives each element a default `display`, and it keeps the specificity at zero so your styles can win. But that default isn't inside a CSS layer, and everything Panda writes is. CSS outside a layer beats CSS inside one, no matter how specific it is. The `!` makes it `!important`, which puts Panda back in front. You only need it for `display`. Keep it to parts that are always visible, though. It also beats the rule Ark uses to hide things, so on something like a dialog, a closed part could stay on screen.
 
@@ -309,5 +309,7 @@ In [my VueVerse talk](/talks) last month, I talked about Ark as the layer where 
 With web components, you don't even have to think about the adapter anymore. You write the tag, and you're working with an Ark component straight away. The reactivity is already in there.
 
 That's the exciting part for me. You can see all the layers now: Zag for the behaviour, Ark for the parts, Panda for the styles, and the browser under all of it. You can go in at any of them and hack on it, whatever framework you're using.
+
+If you'd like to try v6 yourself, [the release post](https://github.com/chakra-ui/ark/discussions/3997#discussioncomment-20802831) has how to install it and how to move from v5. If something breaks, tell us there. It really helps.
 
 Next time we're going back inside [Panda](/blog/series/panda-internals). Happy New Year again, and I'm glad you're here 😄
