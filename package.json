@@ -38,6 +38,7 @@
     "posthog-js": "^1.386.6",
     "react": "19",
     "react-dom": "19",
+    "skullet": "0.0.3",
     "tegaki": "^0.18.0",
     "unocss": "^66.6.8",
     "vue": "^3.5.44"

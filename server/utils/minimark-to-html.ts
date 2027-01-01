@@ -35,7 +35,7 @@ function attr(props: Record<string, unknown> | undefined, key: string) {
 function componentToHtml(tag: string, props: Record<string, unknown> | undefined, body: string) {
   if (tag === 'subtitle' || tag === 'accent-demo') return body
 
-  if (tag === 'accent-board') return '<p><em>The live demo is on the site.</em></p>'
+  if (tag === 'accent-board' || tag === 'skullet-demo') return '<p><em>The live demo is on the site.</em></p>'
 
   if (tag === 'guide') {
     const meta = [attr(props, 'time'), attr(props, 'team')].filter(Boolean).join(' &#183; ')
