@@ -269,6 +269,10 @@ Philippe Serhal [joked on Bluesky](https://bsky.app/profile/philippeserhal.com/p
 
 Fun fact: the tabs are a web component too. That's `<ark-tabs>`, sitting inside a Vue page, holding a picker from React 😄
 
+![Chrome DevTools open beside the color picker, with the React tab selected. The Elements panel shows the ark-tabs-list and ark-tabs-trigger tags, and Chrome labels each one custom-element.](/images/blog/building-for-the-web/devtools.webp){width="1912" height="864" loading="lazy"}
+
+*The same tabs in Chrome DevTools. Chrome labels each one `custom-element`.*
+
 ## Change the page
 
 Panda turns every token into a CSS variable. `accent` is `--colors-accent`, and everything on both boards reads it. So on a plain page, recolouring everything is one line:
