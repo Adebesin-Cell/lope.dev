@@ -32,7 +32,7 @@ function toggle(event: MouseEvent) {
 
   transition.ready.then(() => {
     const clipPath = [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`]
-    document.documentElement.animate(
+    const reveal = document.documentElement.animate(
       { clipPath: toDark ? clipPath.toReversed() : clipPath },
       {
         duration: 400,
@@ -41,6 +41,7 @@ function toggle(event: MouseEvent) {
         pseudoElement: toDark ? '::view-transition-old(root)' : '::view-transition-new(root)',
       },
     )
+    transition.finished.finally(() => reveal.cancel())
   })
 }
 </script>
