@@ -216,7 +216,7 @@ export default defineConfig({
 
 Without `staticCss`, the classes are on the page and there's [no CSS for them](/blog/know-what-your-css-actually-uses#why-is-my-panda-css-style-missing).
 
-The second is the `!` in `display: 'flex!'`. My first version didn't have it, and the swatches stacked on top of each other. Ark gives each element a default `display`, and it keeps the specificity at zero so your styles can win. But that default isn't inside a CSS layer, and everything Panda writes is. CSS outside a layer beats CSS inside one, no matter how specific it is. The `!` makes it `!important`, which puts Panda back in front. You only need it for `display`. Keep it to parts that are always visible, though. It also beats the rule Ark uses to hide things, so on something like a dialog, a closed part could stay on screen. I'm working on [a fix in Ark](https://github.com/chakra-ui/ark/pull/4460), so you won't need this workaround.
+The second is the `!` in `display: 'flex!'`. My first version didn't have it, and the swatches stacked on top of each other. Ark gives each element a default `display`, and it keeps the specificity at zero so your styles can win. But that default isn't inside a CSS layer, and everything Panda writes is. CSS outside a layer beats CSS inside one, no matter how specific it is. The `!` makes it `!important`, which puts Panda back in front. You only need it for `display`. Keep it to parts that are always visible, though. If you've turned off Panda's reset, it also beats the rule Ark uses to hide things, so on something like a dialog, a closed part could stay on screen. I'm working on [a fix in Ark](https://github.com/chakra-ui/ark/pull/4460), so you won't need this workaround.
 
 ## Use it in React
 
